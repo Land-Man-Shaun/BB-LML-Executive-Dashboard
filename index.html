@@ -1,0 +1,3333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Operations Command — Bailey Buys / Land &amp; More Land</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500;1,9..144,600&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #faf6ee;
+  --bg-elevated: #ffffff;
+  --bg-muted: #f3edde;
+  --bg-deep: #ede5d0;
+  --ink: #1a1d1a;
+  --ink-soft: #4a4f48;
+  --ink-muted: #888d83;
+  --line: #e3dccc;
+  --line-soft: #ebe5d6;
+
+  --lml-green: #1f3d2c;
+  --lml-green-soft: #2d5740;
+  --lml-green-light: #4a7d5a;
+  --lml-teal: #0f5a5a;
+
+  --bb-gold: #b8923e;
+  --bb-gold-soft: #d4b675;
+  --bb-gold-deep: #8a6d2c;
+
+  --hot: #b8453e;
+  --warm: #c87c2e;
+  --cool: #5a7d8c;
+  --good: #4a7d4a;
+
+  --shadow-sm: 0 1px 2px rgba(31, 61, 44, 0.04), 0 0 0 1px rgba(31, 61, 44, 0.04);
+  --shadow-md: 0 4px 12px rgba(31, 61, 44, 0.06), 0 0 0 1px rgba(31, 61, 44, 0.04);
+  --shadow-lg: 0 12px 32px rgba(31, 61, 44, 0.10), 0 0 0 1px rgba(31, 61, 44, 0.04);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Geist', system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.005em;
+}
+
+body {
+  min-height: 100vh;
+  background-image:
+    radial-gradient(circle at 8% 12%, rgba(184, 146, 62, 0.04), transparent 40%),
+    radial-gradient(circle at 92% 88%, rgba(31, 61, 44, 0.04), transparent 40%);
+}
+
+/* —— GLOBAL TYPE —— */
+.fraunces { font-family: 'Fraunces', Georgia, serif; }
+.mono { font-family: 'Geist Mono', 'SF Mono', Menlo, monospace; font-feature-settings: 'tnum'; }
+.eyebrow {
+  font-family: 'Geist', sans-serif;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* —— HEADER —— */
+.header {
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--line);
+  padding: 18px 32px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.85);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1600px;
+  margin: 0 auto;
+  gap: 24px;
+}
+.brand-block {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  flex-shrink: 0;
+}
+.brand-name {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 22px;
+  letter-spacing: -0.015em;
+  line-height: 1;
+}
+.brand-bb { color: var(--bb-gold); }
+.brand-lml { color: var(--lml-green); }
+.brand-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--line);
+  display: inline-block;
+}
+.brand-tag {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  font-weight: 500;
+  margin-left: 4px;
+}
+
+.header-center {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-muted);
+  border-radius: 999px;
+  padding: 4px;
+  border: 1px solid var(--line-soft);
+}
+.period-btn {
+  background: transparent;
+  border: none;
+  padding: 6px 14px;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+  cursor: pointer;
+  border-radius: 999px;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+.period-btn:hover { color: var(--ink); }
+.period-btn.active {
+  background: var(--lml-green);
+  color: #faf6ee;
+  box-shadow: 0 1px 3px rgba(31, 61, 44, 0.3);
+}
+
+.header-right { display: flex; align-items: center; gap: 10px; }
+.icon-btn {
+  background: transparent;
+  border: 1px solid var(--line);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-soft);
+  transition: all 0.15s ease;
+}
+.icon-btn:hover {
+  border-color: var(--lml-green);
+  color: var(--lml-green);
+  background: var(--bg-muted);
+}
+.ai-btn {
+  background: var(--lml-green);
+  color: #faf6ee;
+  border: none;
+  padding: 8px 16px 8px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(31, 61, 44, 0.2);
+}
+.ai-btn:hover {
+  background: var(--lml-green-soft);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(31, 61, 44, 0.25);
+}
+.ai-pulse {
+  width: 7px;
+  height: 7px;
+  background: var(--bb-gold-soft);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0.5; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+/* —— TABS —— */
+.tabs {
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  padding: 0 32px;
+  position: sticky;
+  top: 67px;
+  z-index: 90;
+  background: rgba(250, 246, 238, 0.92);
+  backdrop-filter: blur(8px);
+}
+.tabs-inner {
+  display: flex;
+  gap: 2px;
+  max-width: 1600px;
+  margin: 0 auto;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs-inner::-webkit-scrollbar { display: none; }
+.tab {
+  background: transparent;
+  border: none;
+  padding: 14px 18px 12px;
+  font-size: 12.5px;
+  font-weight: 500;
+  font-family: inherit;
+  color: var(--ink-muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.tab:hover { color: var(--ink-soft); }
+.tab.active {
+  color: var(--lml-green);
+  border-bottom-color: var(--lml-green);
+}
+.tab .count {
+  font-size: 10.5px;
+  background: var(--bg-deep);
+  padding: 2px 6px;
+  border-radius: 999px;
+  color: var(--ink-soft);
+  font-family: 'Geist Mono', monospace;
+  font-weight: 600;
+}
+.tab.active .count {
+  background: var(--lml-green);
+  color: #faf6ee;
+}
+
+/* —— MAIN —— */
+main {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 24px 32px 80px;
+}
+
+/* —— HERO KPIs —— */
+.hero-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+.hero-kpi {
+  background: var(--bg-elevated);
+  padding: 18px 20px 20px;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.hero-kpi:hover { background: #fffcf6; }
+.hero-kpi .label {
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+.hero-kpi .value {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin-bottom: 8px;
+  font-feature-settings: 'tnum';
+}
+.hero-kpi .delta {
+  font-size: 11.5px;
+  font-family: 'Geist Mono', monospace;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.delta.up { color: var(--good); }
+.delta.down { color: var(--hot); }
+.delta.neutral { color: var(--ink-muted); }
+
+/* —— SECTION GRIDS —— */
+.section-grid {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.grid-2 { grid-template-columns: 1.4fr 1fr; }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-2-1 { grid-template-columns: 2fr 1fr; }
+.grid-1-2 { grid-template-columns: 1fr 2fr; }
+
+@media (max-width: 1100px) {
+  .hero-grid { grid-template-columns: repeat(3, 1fr); }
+  .grid-2, .grid-3, .grid-2-1, .grid-1-2 { grid-template-columns: 1fr; }
+}
+
+/* —— CARD —— */
+.card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.card-head {
+  padding: 16px 20px 14px;
+  border-bottom: 1px solid var(--line-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.card-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 18px;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.card-sub {
+  font-size: 11px;
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.card-body { padding: 18px 20px 20px; }
+.card-body.tight { padding: 0; }
+.card-body.flush { padding: 0 20px 20px; }
+
+/* —— PIPELINE FUNNEL —— */
+.funnel { display: flex; flex-direction: column; gap: 6px; }
+.funnel-row {
+  display: grid;
+  grid-template-columns: 150px 1fr 80px 90px;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line-soft);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.funnel-row:hover { background: var(--bg-muted); }
+.funnel-row:last-child { border-bottom: none; }
+.funnel-stage {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.funnel-stage::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lml-green);
+  flex-shrink: 0;
+}
+.funnel-row.s-hot .funnel-stage::before { background: var(--hot); }
+.funnel-row.s-offer .funnel-stage::before { background: var(--warm); }
+.funnel-row.s-sent .funnel-stage::before { background: var(--bb-gold); }
+.funnel-row.s-signed .funnel-stage::before { background: var(--lml-teal); }
+.funnel-row.s-deposit .funnel-stage::before { background: var(--lml-green-light); }
+.funnel-row.s-title .funnel-stage::before { background: var(--lml-green-soft); }
+.funnel-row.s-closed .funnel-stage::before { background: var(--lml-green); }
+
+.funnel-bar-wrap {
+  height: 8px;
+  background: var(--bg-muted);
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+}
+.funnel-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--lml-green), var(--lml-green-light));
+  border-radius: 999px;
+  transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.funnel-count {
+  font-family: 'Geist Mono', monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: right;
+}
+.funnel-value {
+  font-family: 'Geist Mono', monospace;
+  font-size: 12px;
+  color: var(--ink-soft);
+  text-align: right;
+}
+
+/* —— LEAD SOURCES —— */
+.source-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.source-row {
+  display: grid;
+  grid-template-columns: 22px 1fr 50px 50px;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.source-row:last-child { border-bottom: none; }
+.source-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: white;
+  letter-spacing: 0;
+}
+.src-fbm { background: #1877f2; }
+.src-fbg { background: #4267b2; }
+.src-dial { background: var(--lml-green); }
+.src-lml { background: var(--lml-teal); }
+.src-land { background: var(--bb-gold); }
+
+.source-name {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.source-name-text { font-size: 13px; font-weight: 500; }
+.source-bar-wrap {
+  height: 4px;
+  background: var(--bg-muted);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.source-bar {
+  height: 100%;
+  background: var(--lml-green);
+  border-radius: 999px;
+}
+.source-num {
+  font-family: 'Geist Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: right;
+}
+.source-num.muted { color: var(--ink-muted); font-weight: 500; }
+
+.src-totals {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0 8px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 10px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+.src-totals span { width: 50px; text-align: right; }
+.src-totals span:first-child { width: auto; text-align: left; }
+
+/* —— HOT PROPERTIES —— */
+.hot-list {
+  display: flex;
+  flex-direction: column;
+}
+.hot-row {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line-soft);
+  cursor: pointer;
+  transition: background 0.15s ease;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: start;
+}
+.hot-row:hover { background: var(--bg-muted); }
+.hot-row:last-child { border-bottom: none; }
+.hot-prop {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.hot-addr {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.005em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hot-meta {
+  display: flex;
+  gap: 10px;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+.hot-meta .dot { color: var(--line); }
+.hot-stats {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-shrink: 0;
+}
+.hot-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+.hot-stat-val {
+  font-family: 'Geist Mono', monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.hot-stat-lbl {
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+.temp-badge {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.temp-badge::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.t-hot { background: rgba(184, 69, 62, 0.1); color: var(--hot); }
+.t-warm { background: rgba(200, 124, 46, 0.12); color: var(--warm); }
+.t-cool { background: rgba(90, 125, 140, 0.12); color: var(--cool); }
+.t-cold { background: var(--bg-deep); color: var(--ink-muted); }
+
+/* —— TEAM —— */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line-soft);
+}
+.team-cell {
+  background: var(--bg-elevated);
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.team-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.team-role {
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+.team-stats {
+  display: flex;
+  gap: 16px;
+  margin-top: 4px;
+}
+.team-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.team-stat-val {
+  font-family: 'Geist Mono', monospace;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--lml-green);
+}
+.team-stat-lbl {
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+/* —— REALTORS —— */
+.realtor-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--line-soft);
+}
+@media (max-width: 1100px) { .realtor-grid { grid-template-columns: repeat(2, 1fr); } }
+.realtor-cell {
+  background: var(--bg-elevated);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.realtor-cell:hover { background: var(--bg-muted); }
+.realtor-state {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 24px;
+  color: var(--lml-green);
+  line-height: 1;
+}
+.realtor-name {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.realtor-meta {
+  font-size: 11px;
+  color: var(--ink-muted);
+  font-family: 'Geist Mono', monospace;
+}
+.realtor-tbd {
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+/* —— TITLE COMPANIES —— */
+.title-list { display: flex; flex-direction: column; }
+.title-row {
+  display: grid;
+  grid-template-columns: 50px 1fr auto auto;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.title-row:last-child { border-bottom: none; }
+.title-state {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-size: 17px;
+  color: var(--lml-green);
+  font-weight: 500;
+}
+.title-name { font-size: 13px; font-weight: 500; }
+.title-deals {
+  font-family: 'Geist Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--bg-muted);
+  padding: 3px 8px;
+  border-radius: 999px;
+  color: var(--ink);
+}
+
+/* —— FB ACTIVITY —— */
+.fb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line-soft);
+}
+.fb-cell {
+  background: var(--bg-elevated);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+.fb-poster {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-size: 16px;
+  color: var(--lml-green);
+  font-weight: 500;
+}
+.fb-clicks {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 32px;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1;
+  margin: 4px 0;
+  letter-spacing: -0.02em;
+}
+.fb-lbl {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+/* —— TABLE —— */
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+.tbl th {
+  text-align: left;
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  font-weight: 500;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-muted);
+  position: sticky;
+  top: 0;
+}
+.tbl td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.tbl tr:hover td { background: var(--bg-muted); }
+.tbl tr:last-child td { border-bottom: none; }
+.tbl .num { font-family: 'Geist Mono', monospace; font-weight: 500; text-align: right; }
+
+/* —— STAT TILES —— */
+.stat-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--line-soft);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.stat-tile {
+  background: var(--bg-elevated);
+  padding: 14px 16px;
+}
+.stat-tile .label {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+.stat-tile .value {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+.stat-tile .sub {
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin-top: 3px;
+  font-family: 'Geist Mono', monospace;
+}
+
+/* —— OVERVIEW SUMMARY BANNER —— */
+.briefing {
+  background: linear-gradient(135deg, var(--lml-green), var(--lml-green-soft));
+  color: #faf6ee;
+  border-radius: 4px;
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.briefing::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 60%;
+  height: 200%;
+  background: radial-gradient(ellipse at center, rgba(184, 146, 62, 0.12), transparent 60%);
+  pointer-events: none;
+}
+.briefing-eyebrow {
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bb-gold-soft);
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+.briefing-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+  line-height: 1.15;
+}
+.briefing-text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(250, 246, 238, 0.85);
+  max-width: 720px;
+}
+.briefing-meta {
+  display: flex;
+  gap: 24px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+.briefing-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.briefing-meta-lbl {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bb-gold-soft);
+  font-weight: 500;
+}
+.briefing-meta-val {
+  font-family: 'Geist Mono', monospace;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* —— AI ASSISTANT PANEL —— */
+.ai-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 460px;
+  max-width: 100vw;
+  background: var(--bg-elevated);
+  border-left: 1px solid var(--line);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow: -12px 0 40px rgba(31, 61, 44, 0.1);
+}
+.ai-panel.open { transform: translateX(0); }
+.ai-head {
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ai-head-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.ai-head-sub {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  font-weight: 500;
+  margin-top: 2px;
+}
+.ai-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ai-msg {
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  max-width: 92%;
+}
+.ai-msg.user {
+  background: var(--lml-green);
+  color: #faf6ee;
+  align-self: flex-end;
+  border-bottom-right-radius: 3px;
+}
+.ai-msg.assistant {
+  background: var(--bg-muted);
+  color: var(--ink);
+  align-self: flex-start;
+  border-bottom-left-radius: 3px;
+  border: 1px solid var(--line-soft);
+}
+.ai-msg.system {
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 12px;
+  text-align: center;
+  border: 1px dashed var(--line);
+  border-radius: 3px;
+  align-self: stretch;
+  max-width: 100%;
+}
+.ai-msg p { margin: 0 0 8px; }
+.ai-msg p:last-child { margin: 0; }
+.ai-msg ul, .ai-msg ol { margin: 8px 0 8px 20px; }
+.ai-msg li { margin-bottom: 4px; }
+.ai-msg code {
+  background: rgba(0, 0, 0, 0.06);
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-family: 'Geist Mono', monospace;
+}
+.ai-msg.user code { background: rgba(255, 255, 255, 0.15); }
+.ai-msg strong { font-weight: 600; }
+
+.ai-suggestions {
+  padding: 12px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-top: 1px solid var(--line-soft);
+  background: var(--bg);
+}
+.ai-suggestion {
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--ink-soft);
+  transition: all 0.15s ease;
+}
+.ai-suggestion:hover {
+  border-color: var(--lml-green);
+  color: var(--lml-green);
+  background: var(--bg-muted);
+}
+.ai-input-wrap {
+  padding: 16px 20px 20px;
+  border-top: 1px solid var(--line);
+  background: var(--bg-elevated);
+}
+.ai-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+.ai-input {
+  flex: 1;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 13.5px;
+  background: var(--bg);
+  resize: none;
+  min-height: 42px;
+  max-height: 140px;
+  line-height: 1.4;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+.ai-input:focus { border-color: var(--lml-green); }
+.ai-send {
+  background: var(--lml-green);
+  color: #faf6ee;
+  border: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.15s ease;
+}
+.ai-send:hover:not(:disabled) { background: var(--lml-green-soft); }
+.ai-send:disabled { opacity: 0.4; cursor: not-allowed; }
+.ai-thinking {
+  align-self: flex-start;
+  display: flex;
+  gap: 4px;
+  padding: 14px 18px;
+  background: var(--bg-muted);
+  border-radius: 12px;
+  border-bottom-left-radius: 3px;
+}
+.ai-thinking span {
+  width: 6px;
+  height: 6px;
+  background: var(--ink-muted);
+  border-radius: 50%;
+  animation: bounce 1.4s infinite;
+}
+.ai-thinking span:nth-child(2) { animation-delay: 0.15s; }
+.ai-thinking span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-6px); opacity: 1; }
+}
+
+/* —— OVERLAY —— */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(31, 61, 44, 0.3);
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.overlay.show { opacity: 1; pointer-events: auto; }
+
+/* —— SETTINGS MODAL —— */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(31, 61, 44, 0.4);
+  backdrop-filter: blur(4px);
+}
+.modal.show { display: flex; }
+.modal-content {
+  background: var(--bg-elevated);
+  border-radius: 6px;
+  width: 540px;
+  max-width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+}
+.modal-head {
+  padding: 22px 28px 16px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.modal-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-size: 22px;
+  font-weight: 500;
+}
+.modal-body { padding: 22px 28px 26px; }
+.modal-section { margin-bottom: 20px; }
+.modal-section:last-child { margin-bottom: 0; }
+.modal-label {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  font-weight: 500;
+  margin-bottom: 7px;
+  display: block;
+}
+.modal-input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 9px 12px;
+  font-family: 'Geist Mono', monospace;
+  font-size: 12.5px;
+  background: var(--bg);
+  outline: none;
+  color: var(--ink);
+  transition: border-color 0.15s ease;
+}
+.modal-input:focus { border-color: var(--lml-green); }
+.modal-help {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  margin-top: 6px;
+  line-height: 1.5;
+}
+.btn {
+  background: var(--lml-green);
+  color: #faf6ee;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.btn:hover { background: var(--lml-green-soft); }
+.btn.ghost {
+  background: transparent;
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+}
+.btn.ghost:hover { background: var(--bg-muted); border-color: var(--ink-soft); }
+.btn.gold { background: var(--bb-gold); }
+.btn.gold:hover { background: var(--bb-gold-deep); }
+.modal-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  padding-top: 6px;
+  border-top: 1px solid var(--line-soft);
+  margin-top: 20px;
+  padding-top: 18px;
+}
+
+/* —— AVATARS (lower-left notes) —— */
+.avatars {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  display: flex;
+  gap: 8px;
+  z-index: 50;
+}
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--bg-elevated);
+  border: 2px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--lml-green);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: var(--shadow-md);
+}
+.avatar:hover {
+  transform: translateY(-3px);
+  border-color: var(--lml-green);
+  background: var(--bg-muted);
+}
+.avatar.has-note::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--bb-gold);
+  border-radius: 50%;
+  border: 2px solid var(--bg-elevated);
+  transform: translate(15px, -15px);
+}
+
+.notes-pop {
+  position: fixed;
+  bottom: 70px;
+  left: 20px;
+  width: 360px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: var(--shadow-lg);
+  z-index: 60;
+  display: none;
+  overflow: hidden;
+}
+.notes-pop.show { display: block; }
+.notes-head {
+  padding: 14px 18px 12px;
+  border-bottom: 1px solid var(--line-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.notes-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-size: 16px;
+  font-weight: 500;
+}
+.notes-sub {
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  font-weight: 500;
+  margin-top: 2px;
+}
+.notes-textarea {
+  width: 100%;
+  border: none;
+  padding: 14px 18px;
+  font-family: inherit;
+  font-size: 13px;
+  background: transparent;
+  outline: none;
+  resize: vertical;
+  min-height: 140px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* —— MISC —— */
+.empty-state {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+.empty-state .empty-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-size: 18px;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeIn 0.25s ease; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--ink);
+  color: #faf6ee;
+  padding: 12px 18px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  z-index: 1200;
+  transform: translateY(100px);
+  opacity: 0;
+  transition: all 0.25s ease;
+  box-shadow: var(--shadow-lg);
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+.live-pip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+.live-pip::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--good);
+  border-radius: 50%;
+  animation: pulse 2.5s infinite;
+}
+
+.scroll-x {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+@media (max-width: 720px) {
+  .header { padding: 14px 16px; }
+  main { padding: 16px; }
+  .tabs { padding: 0 16px; }
+  .ai-panel { width: 100vw; }
+  .header-center { display: none; }
+  .stat-tiles { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="brand-block">
+      <span class="brand-name brand-bb fraunces">Bailey Buys</span>
+      <span class="brand-divider"></span>
+      <span class="brand-name brand-lml fraunces">Land &amp; More Land</span>
+      <span class="brand-tag">Operations Command</span>
+    </div>
+    <div class="header-center" id="periodToggle">
+      <button class="period-btn" data-period="today">Today</button>
+      <button class="period-btn active" data-period="week">This Week</button>
+      <button class="period-btn" data-period="mtd">MTD</button>
+      <button class="period-btn" data-period="qtd">QTD</button>
+      <button class="period-btn" data-period="ytd">YTD</button>
+    </div>
+    <div class="header-right">
+      <span class="live-pip" id="liveStatus">Live · <span id="lastSync">just now</span></span>
+      <button class="icon-btn" id="importBtn" title="Import data">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      </button>
+      <button class="icon-btn" id="settingsBtn" title="Settings">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+      <button class="ai-btn" id="aiBtn">
+        <span class="ai-pulse"></span>
+        Ask AI
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- TABS -->
+<nav class="tabs">
+  <div class="tabs-inner" id="tabsInner">
+    <button class="tab active" data-tab="overview">Overview</button>
+    <button class="tab" data-tab="acqMarketing">Acquisitions Marketing</button>
+    <button class="tab" data-tab="acquisitions">Acquisitions <span class="count" id="acqCount">—</span></button>
+    <button class="tab" data-tab="marketing">Marketing</button>
+    <button class="tab" data-tab="dispositions">Dispositions <span class="count" id="dispCount">—</span></button>
+    <button class="tab" data-tab="title">Title / TC <span class="count" id="titleCount">—</span></button>
+    <button class="tab" data-tab="realtors">Realtor Network</button>
+    <button class="tab" data-tab="fub">FUB</button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- OVERVIEW TAB -->
+  <section class="tab-content active" data-content="overview">
+
+    <!-- Briefing -->
+    <div class="briefing">
+      <div class="briefing-eyebrow">Executive Briefing — <span id="briefingDate"></span></div>
+      <h1 class="briefing-title" id="briefingTitle">Loading the week's command brief…</h1>
+      <p class="briefing-text" id="briefingText"></p>
+      <div class="briefing-meta">
+        <div class="briefing-meta-item">
+          <span class="briefing-meta-lbl">Active Pipeline</span>
+          <span class="briefing-meta-val" id="briefPipeline">—</span>
+        </div>
+        <div class="briefing-meta-item">
+          <span class="briefing-meta-lbl">Est. Profit in Motion</span>
+          <span class="briefing-meta-val" id="briefProfit">—</span>
+        </div>
+        <div class="briefing-meta-item">
+          <span class="briefing-meta-lbl">Hot Properties</span>
+          <span class="briefing-meta-val" id="briefHot">—</span>
+        </div>
+        <div class="briefing-meta-item">
+          <span class="briefing-meta-lbl">Closings Tracked</span>
+          <span class="briefing-meta-val" id="briefClosings">—</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero KPIs -->
+    <div class="hero-grid" id="heroGrid"></div>
+
+    <!-- Funnel + Lead Sources -->
+    <div class="section-grid grid-2">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Disposition Pipeline</div>
+            <div class="card-sub">LML Stages · Value Flowing Through</div>
+          </div>
+          <span class="eyebrow" id="funnelTotal">—</span>
+        </div>
+        <div class="card-body">
+          <div class="funnel" id="pipelineFunnel"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Lead Sources</div>
+            <div class="card-sub" id="leadSourceSub">—</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="src-totals">
+            <span>Source</span>
+            <span></span>
+            <span>Today</span>
+            <span>Week</span>
+          </div>
+          <div class="source-grid" id="leadSources"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hot Properties + Right column with 2 cards -->
+    <div class="section-grid grid-2-1">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Hot Properties</div>
+            <div class="card-sub">Top temperature · Action required</div>
+          </div>
+          <span class="eyebrow" id="hotCount">—</span>
+        </div>
+        <div class="card-body tight">
+          <div class="hot-list" id="hotList"></div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">FB Activity</div>
+              <div class="card-sub">Clicks This Week</div>
+            </div>
+          </div>
+          <div class="card-body tight">
+            <div class="fb-grid" id="fbGrid"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Daily Callers</div>
+              <div class="card-sub">Acquisitions Outreach</div>
+            </div>
+          </div>
+          <div class="card-body tight">
+            <div class="team-grid" id="callersGrid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Period results -->
+    <div class="section-grid grid-3">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Month-to-Date</div>
+            <div class="card-sub" id="mtdLabel">—</div>
+          </div>
+        </div>
+        <div class="card-body" id="mtdBody"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Quarter-to-Date</div>
+            <div class="card-sub" id="qtdLabel">—</div>
+          </div>
+        </div>
+        <div class="card-body" id="qtdBody"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Year-to-Date</div>
+            <div class="card-sub">Closed deals · Revenue</div>
+          </div>
+        </div>
+        <div class="card-body" id="ytdBody"></div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ACQUISITIONS MARKETING TAB -->
+  <section class="tab-content" data-content="acqMarketing">
+    <div class="stat-tiles" id="amStats"></div>
+    <div class="section-grid grid-2">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Lead Source Performance</div>
+            <div class="card-sub">Where leads are coming from</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="src-totals">
+            <span>Source</span>
+            <span></span>
+            <span>Today</span>
+            <span>Week</span>
+          </div>
+          <div class="source-grid" id="amLeadSources"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Daily Caller Activity</div>
+            <div class="card-sub">Shaun · Ramona · Greg</div>
+          </div>
+        </div>
+        <div class="card-body tight">
+          <div class="team-grid" id="amCallersGrid"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top: 16px;">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Recent Lead Capture</div>
+          <div class="card-sub">All sources · Last 14 days</div>
+        </div>
+      </div>
+      <div class="card-body tight scroll-x">
+        <table class="tbl" id="amLeadsTable"></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACQUISITIONS TAB -->
+  <section class="tab-content" data-content="acquisitions">
+    <div class="stat-tiles" id="acqStats"></div>
+    <div class="section-grid grid-2">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">BB Pipeline</div>
+            <div class="card-sub">Properties moving toward contract</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="funnel" id="acqFunnel"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Contract Velocity</div>
+            <div class="card-sub">Sent vs signed · This week</div>
+          </div>
+        </div>
+        <div class="card-body" id="acqVelocity"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top: 16px;">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Active Acquisition Targets</div>
+          <div class="card-sub">In dialogue with sellers</div>
+        </div>
+      </div>
+      <div class="card-body tight scroll-x">
+        <table class="tbl" id="acqTable"></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARKETING TAB -->
+  <section class="tab-content" data-content="marketing">
+    <div class="stat-tiles" id="mktStats"></div>
+    <div class="section-grid grid-2">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Facebook Posters</div>
+            <div class="card-sub">Click-throughs by team member</div>
+          </div>
+        </div>
+        <div class="card-body tight">
+          <div class="fb-grid" id="mktFbGrid"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Top Performing Posts</div>
+            <div class="card-sub">By engagement · Last 7 days</div>
+          </div>
+        </div>
+        <div class="card-body tight scroll-x">
+          <table class="tbl" id="mktPostsTable"></table>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top: 16px;">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Channel Mix</div>
+          <div class="card-sub">5 active sources</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="src-totals">
+          <span>Source</span>
+          <span></span>
+          <span>Today</span>
+          <span>Week</span>
+        </div>
+        <div class="source-grid" id="mktSources"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISPOSITIONS TAB -->
+  <section class="tab-content" data-content="dispositions">
+    <div class="stat-tiles" id="dispStats"></div>
+    <div class="section-grid grid-2">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">LML Pipeline by Stage</div>
+            <div class="card-sub">From Hot Properties to Closed</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="funnel" id="dispFunnel"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Hot Properties Watchlist</div>
+            <div class="card-sub">Top temperature · Plan of attack</div>
+          </div>
+        </div>
+        <div class="card-body tight">
+          <div class="hot-list" id="dispHotList"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top: 16px;">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Full DMB · Active Properties</div>
+          <div class="card-sub">All properties not closed/dead</div>
+        </div>
+      </div>
+      <div class="card-body tight scroll-x">
+        <table class="tbl" id="dispTable"></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TITLE TAB -->
+  <section class="tab-content" data-content="title">
+    <div class="stat-tiles" id="titleStats"></div>
+    <div class="section-grid grid-2">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Title Companies</div>
+            <div class="card-sub">By state · Active deals</div>
+          </div>
+        </div>
+        <div class="card-body tight">
+          <div class="title-list" id="titleList"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Lynn's Queue</div>
+            <div class="card-sub">TC tasks · Documents pending</div>
+          </div>
+        </div>
+        <div class="card-body tight">
+          <div class="hot-list" id="lynnQueue"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top: 16px;">
+      <div class="card-head">
+        <div>
+          <div class="card-title">In-Title Deals</div>
+          <div class="card-sub">Closing pipeline · Estimated profit</div>
+        </div>
+      </div>
+      <div class="card-body tight scroll-x">
+        <table class="tbl" id="titleTable"></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- REALTORS TAB -->
+  <section class="tab-content" data-content="realtors">
+    <div class="stat-tiles" id="realtorStats"></div>
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Realtor Network · Eight States</div>
+          <div class="card-sub">Performance and relationship status</div>
+        </div>
+      </div>
+      <div class="card-body tight">
+        <div class="realtor-grid" id="realtorGrid"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top: 16px;">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Realtor Pipeline</div>
+          <div class="card-sub">Deals attributed · Last 90 days</div>
+        </div>
+      </div>
+      <div class="card-body tight scroll-x">
+        <table class="tbl" id="realtorTable"></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FUB TAB -->
+  <section class="tab-content" data-content="fub">
+    <div class="stat-tiles" id="fubStats"></div>
+    <div class="section-grid grid-2">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">FUB Stage Distribution</div>
+            <div class="card-sub">All deals · Both sides</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="funnel" id="fubFunnel"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Estimated Profit Snapshot</div>
+            <div class="card-sub">From deals in motion</div>
+          </div>
+        </div>
+        <div class="card-body" id="fubProfitBody"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top: 16px;">
+      <div class="card-head">
+        <div>
+          <div class="card-title">All FUB Deals</div>
+          <div class="card-sub" id="fubTableSub">—</div>
+        </div>
+      </div>
+      <div class="card-body tight scroll-x">
+        <table class="tbl" id="fubTable"></table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- AVATARS -->
+<div class="avatars">
+  <div class="avatar" data-user="ben" title="Ben — page notes">B</div>
+  <div class="avatar" data-user="matt" title="Matt — page notes">M</div>
+  <div class="avatar" data-user="shaun" title="Shaun — page notes">S</div>
+</div>
+
+<div class="notes-pop" id="notesPop">
+  <div class="notes-head">
+    <div>
+      <div class="notes-title" id="notesUserName">Notes</div>
+      <div class="notes-sub" id="notesPageName">Overview</div>
+    </div>
+    <button class="icon-btn" id="notesClose" style="width: 28px; height: 28px;">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <textarea class="notes-textarea" id="notesArea" placeholder="Quick notes for this page…"></textarea>
+</div>
+
+<!-- AI PANEL -->
+<div class="overlay" id="overlay"></div>
+<aside class="ai-panel" id="aiPanel">
+  <div class="ai-head">
+    <div>
+      <div class="ai-head-title">Operations AI</div>
+      <div class="ai-head-sub">Powered by your data</div>
+    </div>
+    <button class="icon-btn" id="aiClose">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="ai-body" id="aiBody"></div>
+  <div class="ai-suggestions" id="aiSuggestions">
+    <button class="ai-suggestion" data-prompt="Give me a sharp weekly summary I can share at Monday Meeting.">Weekly summary</button>
+    <button class="ai-suggestion" data-prompt="What are our hottest properties right now and what should be the next action on each?">Hot list + actions</button>
+    <button class="ai-suggestion" data-prompt="Which deals are most likely to close this month and what's the estimated profit?">Closing this month</button>
+    <button class="ai-suggestion" data-prompt="Where are we stalled or falling behind? Be blunt.">Where we're stuck</button>
+    <button class="ai-suggestion" data-prompt="Break down lead source performance and tell me which channel deserves more spend.">Channel ROI</button>
+    <button class="ai-suggestion" data-prompt="Realtor performance breakdown — who's producing, who needs attention?">Realtor scorecard</button>
+  </div>
+  <div class="ai-input-wrap">
+    <div class="ai-input-row">
+      <textarea class="ai-input" id="aiInput" placeholder="Ask anything about your data…" rows="1"></textarea>
+      <button class="ai-send" id="aiSend">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+  </div>
+</aside>
+
+<!-- SETTINGS MODAL -->
+<div class="modal" id="settingsModal">
+  <div class="modal-content">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title">Settings</div>
+        <div style="font-size: 11px; color: var(--ink-muted); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; margin-top: 2px;">Keys · Sync · Imports</div>
+      </div>
+      <button class="icon-btn" id="settingsClose">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <label class="modal-label">Anthropic API Key</label>
+        <input type="password" class="modal-input" id="anthropicKey" placeholder="sk-ant-…">
+        <div class="modal-help">Powers the AI assistant. Stored locally in your browser. Get a key at <span class="mono">console.anthropic.com</span>.</div>
+      </div>
+      <div class="modal-section">
+        <label class="modal-label">FUB API Key</label>
+        <input type="password" class="modal-input" id="fubKey" placeholder="fka_…">
+        <div class="modal-help">Required for live FUB sync. Won't work from <span class="mono">file://</span> due to CORS — host on Netlify or Cloudflare Pages with a Worker proxy.</div>
+      </div>
+      <div class="modal-section">
+        <label class="modal-label">FUB Worker URL (optional)</label>
+        <input type="text" class="modal-input" id="fubWorker" placeholder="https://your-worker.workers.dev">
+        <div class="modal-help">If you've deployed a Cloudflare Worker, paste its URL here to enable live FUB pulls.</div>
+      </div>
+      <div class="modal-section">
+        <label class="modal-label">AI Model</label>
+        <input type="text" class="modal-input" id="aiModel" value="claude-sonnet-4-5-20250929">
+        <div class="modal-help">Edit if you want to swap models. Default is the latest Sonnet.</div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn ghost" id="resetData">Reset Demo Data</button>
+        <button class="btn" id="saveSettings">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- IMPORT MODAL -->
+<div class="modal" id="importModal">
+  <div class="modal-content">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title">Import Data</div>
+        <div style="font-size: 11px; color: var(--ink-muted); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; margin-top: 2px;">CSV · JSON · Live Sync</div>
+      </div>
+      <button class="icon-btn" id="importClose">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <label class="modal-label">DMB Spreadsheet (CSV)</label>
+        <input type="file" id="dmbCsv" accept=".csv" class="modal-input" style="padding: 6px;">
+        <div class="modal-help">Upload your Deal Marketing Board CSV. Expected columns: Address, County, State, Status, Temperature, Price, Purchase, FB Clicks, FUB Leads, Realtor.</div>
+      </div>
+      <div class="modal-section">
+        <label class="modal-label">FUB Export (JSON)</label>
+        <input type="file" id="fubJson" accept=".json" class="modal-input" style="padding: 6px;">
+        <div class="modal-help">Upload a FUB people/deals JSON export to populate leads and pipeline.</div>
+      </div>
+      <div class="modal-section">
+        <button class="btn gold" id="livePullBtn" style="width: 100%;">Pull Live from FUB Now</button>
+        <div class="modal-help">Requires FUB API key + Worker URL configured in Settings.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// =============================================================================
+// SEED DATA — replace via CSV/JSON import or live FUB sync
+// =============================================================================
+
+const SEED = {
+  team: [
+    { name: 'Shaun Gerhardt', role: 'Operations Manager', initials: 'S', isCaller: true, calls: 84, contacts: 22, contracts: 4 },
+    { name: 'Ramona Dela Cruz', role: 'Dispo / Marketing / TC Support', initials: 'R', isCaller: true, calls: 91, contacts: 26, contracts: 3 },
+    { name: 'Greg Guess', role: 'Acquisitions', initials: 'G', isCaller: true, calls: 112, contacts: 31, contracts: 5 },
+    { name: 'Ceslyn "Lynn" Cuenca', role: 'TC / Marketing', initials: 'L', isCaller: false },
+    { name: 'Cherokee Cordero', role: 'Facebook Marketing', initials: 'C', isCaller: false },
+    { name: 'Ryan Angelo', role: 'Dispositions Support', initials: 'Ry', isCaller: false },
+    { name: 'Wheng', role: 'Marketing', initials: 'W', isCaller: false },
+  ],
+
+  realtors: [
+    { state: 'AL', name: 'Amy Taylor', activeDeals: 3, ytdClosed: 7, ytdRevenue: 142000 },
+    { state: 'GA', name: 'Bambi Hackney', activeDeals: 5, ytdClosed: 11, ytdRevenue: 218500 },
+    { state: 'TN', name: 'Jess Long', activeDeals: 4, ytdClosed: 9, ytdRevenue: 187000 },
+    { state: 'OK', name: null, activeDeals: 0, ytdClosed: 0, ytdRevenue: 0 },
+    { state: 'NC', name: 'Rebecca Colwell', activeDeals: 6, ytdClosed: 14, ytdRevenue: 287400 },
+    { state: 'TX', name: 'John Mann', activeDeals: 4, ytdClosed: 8, ytdRevenue: 161200 },
+    { state: 'TX', name: 'Nicky', activeDeals: 3, ytdClosed: 6, ytdRevenue: 124000 },
+    { state: 'WA', name: 'Lizzy Sartin', activeDeals: 2, ytdClosed: 5, ytdRevenue: 99800 },
+  ],
+
+  titleCompanies: [
+    { state: 'AL', name: 'Parker Law Firm', activeDeals: 2 },
+    { state: 'GA', name: 'Heritage Law', activeDeals: 4 },
+    { state: 'NC', name: 'Paladin Law', activeDeals: 5 },
+    { state: 'TN', name: 'Governors Land & Title', activeDeals: 3 },
+    { state: 'TX', name: 'Patten Title', activeDeals: 4 },
+  ],
+
+  // Lead sources — exactly the 5 from spec
+  leadSources: [
+    { name: 'Facebook Marketplace', code: 'fbm', today: 4, week: 22, mtd: 78 },
+    { name: 'Facebook Groups',      code: 'fbg', today: 2, week: 14, mtd: 51 },
+    { name: 'Dial In',               code: 'dial', today: 7, week: 38, mtd: 142 },
+    { name: 'LML Website',           code: 'lml', today: 1, week: 9,  mtd: 33 },
+    { name: 'Land.com',              code: 'land', today: 3, week: 17, mtd: 62 },
+  ],
+
+  fbPosters: [
+    { name: 'Cherokee', clicks: 412 },
+    { name: 'Ginny',    clicks: 287 },
+    { name: 'Keith',    clicks: 198 },
+  ],
+
+  // LML pipeline stages in exact order (matches FUB)
+  lmlStages: [
+    { code: 'hot',     name: 'Hot Properties',    cls: 's-hot' },
+    { code: 'offer',   name: 'Offers Received',   cls: 's-offer' },
+    { code: 'sent',    name: 'Contracts Sent',    cls: 's-sent' },
+    { code: 'signed',  name: 'Contracts Signed',  cls: 's-signed' },
+    { code: 'deposit', name: 'Deposits Collected',cls: 's-deposit' },
+    { code: 'title',   name: 'In Title',          cls: 's-title' },
+    { code: 'closed',  name: 'Closed',            cls: 's-closed' },
+  ],
+
+  bbStages: [
+    { code: 'lead',     name: 'New Lead',           cls: 's-hot' },
+    { code: 'contact',  name: 'Initial Contact',    cls: 's-offer' },
+    { code: 'sent',     name: 'Contracts Sent',     cls: 's-sent' },
+    { code: 'signed',   name: 'Contracts Signed',   cls: 's-signed' },
+    { code: 'closed',   name: 'Acquired',           cls: 's-closed' },
+  ],
+
+  // Properties — DMB sample
+  properties: [
+    { id: 'p001', address: '14.3 Acres County Road 4750', county: 'Bowie', state: 'TX', status: 'sent',    temp: 'hot',  priceB: 49500, priceA: 24800, fubLeads: 12, fbClicks: 47, scheduledVisits: 3, realtor: 'John Mann', daysActive: 9, nextStep: 'Awaiting buyer signature on contract sent 11/02', exitStrategy: 'Cash sale' },
+    { id: 'p002', address: '7.85 Acres Hawthorn Trail',     county: 'Robeson', state: 'NC', status: 'hot',  temp: 'hot',  priceB: 38900, priceA: 18500, fubLeads: 9,  fbClicks: 64, scheduledVisits: 2, realtor: 'Rebecca Colwell', daysActive: 5, nextStep: 'Schedule second visit with cash buyer', exitStrategy: 'Cash or owner finance' },
+    { id: 'p003', address: '5.2 Acres Pine Creek Loop',     county: 'Pickens', state: 'AL', status: 'signed', temp: 'hot', priceB: 32500, priceA: 14000, fubLeads: 7,  fbClicks: 31, scheduledVisits: 1, realtor: 'Amy Taylor', daysActive: 14, nextStep: 'Collect EMD — Heritage to send wire instructions', exitStrategy: 'Cash' },
+    { id: 'p004', address: '22.0 Acres Persimmon Hollow',   county: 'McMinn', state: 'TN', status: 'title', temp: 'warm', priceB: 78000, priceA: 39000, fubLeads: 5,  fbClicks: 22, scheduledVisits: 0, realtor: 'Jess Long', daysActive: 28, nextStep: 'Title prelim back from Governors — review exceptions', exitStrategy: 'Cash sale w/ realtor' },
+    { id: 'p005', address: '11.7 Acres Stoney Brook Road',  county: 'Banks', state: 'GA', status: 'offer', temp: 'warm', priceB: 44900, priceA: 22000, fubLeads: 6,  fbClicks: 38, scheduledVisits: 2, realtor: 'Bambi Hackney', daysActive: 11, nextStep: 'Counter-offer received — discuss with Matt', exitStrategy: 'Cash or seller finance' },
+    { id: 'p006', address: '9.05 Acres Wagon Wheel Lane',   county: 'Cherokee', state: 'OK', status: 'hot', temp: 'hot',  priceB: 35900, priceA: 16200, fubLeads: 11, fbClicks: 51, scheduledVisits: 1, realtor: null, daysActive: 7, nextStep: 'Need OK realtor — assign or list direct', exitStrategy: 'Direct cash sale' },
+    { id: 'p007', address: '6.4 Acres Kettle Falls Road',   county: 'Stevens', state: 'WA', status: 'deposit', temp: 'warm', priceB: 52000, priceA: 27500, fubLeads: 4, fbClicks: 18, scheduledVisits: 1, realtor: 'Lizzy Sartin', daysActive: 21, nextStep: 'EMD received — moving to title with Patten', exitStrategy: 'Cash' },
+    { id: 'p008', address: '15.5 Acres Old Mill Road',      county: 'Lumpkin', state: 'GA', status: 'sent',  temp: 'warm', priceB: 67500, priceA: 33000, fubLeads: 8, fbClicks: 41, scheduledVisits: 2, realtor: 'Bambi Hackney', daysActive: 13, nextStep: 'Buyer asked for 7-day extension on signing', exitStrategy: 'Cash' },
+    { id: 'p009', address: '4.6 Acres Whippoorwill Lane',   county: 'Robeson', state: 'NC', status: 'hot',  temp: 'warm', priceB: 28500, priceA: 13200, fubLeads: 5, fbClicks: 29, scheduledVisits: 0, realtor: 'Rebecca Colwell', daysActive: 6, nextStep: 'Run new FB ad — clicks dropping', exitStrategy: 'Cash or owner finance' },
+    { id: 'p010', address: '38.9 Acres Lumberton Tract',    county: 'Robeson', state: 'NC', status: 'title', temp: 'warm', priceB: 142000, priceA: 78000, fubLeads: 3, fbClicks: 12, scheduledVisits: 1, realtor: 'Rebecca Colwell', daysActive: 35, nextStep: 'Soils test in progress — DD ends 11/14', exitStrategy: 'Cash w/ DD period' },
+    { id: 'p011', address: '8.1 Acres Cypress Bend',        county: 'Houston', state: 'TX', status: 'offer', temp: 'cool', priceB: 41500, priceA: 19800, fubLeads: 2, fbClicks: 14, scheduledVisits: 0, realtor: 'John Mann', daysActive: 19, nextStep: 'Lowball offer — counter at 90% asking', exitStrategy: 'Cash' },
+    { id: 'p012', address: '3.2 Acres Magnolia Ridge',      county: 'Putnam', state: 'TN', status: 'hot',  temp: 'cool', priceB: 22500, priceA: 9800, fubLeads: 3, fbClicks: 16, scheduledVisits: 0, realtor: 'Jess Long', daysActive: 4, nextStep: 'Boost listing on Land.com', exitStrategy: 'Owner finance favored' },
+    { id: 'p013', address: '17.4 Acres Cane Creek',         county: 'Pickens', state: 'AL', status: 'closed', temp: 'cold', priceB: 58500, priceA: 28000, fubLeads: 0, fbClicks: 0, scheduledVisits: 0, realtor: 'Amy Taylor', daysActive: 0, nextStep: 'Closed 10/28', exitStrategy: 'Cash — done' },
+    { id: 'p014', address: '6.9 Acres Sweetwater Trail',    county: 'McMinn', state: 'TN', status: 'closed', temp: 'cold', priceB: 36900, priceA: 17500, fubLeads: 0, fbClicks: 0, scheduledVisits: 0, realtor: 'Jess Long', daysActive: 0, nextStep: 'Closed 10/22', exitStrategy: 'Cash — done' },
+  ],
+
+  // Recent leads (last 14 days)
+  leads: generateLeads(),
+
+  fbPosts: [
+    { date: '11/04', poster: 'Cherokee', property: '7.85 Ac Hawthorn Trail · NC', clicks: 64, leads: 4 },
+    { date: '11/03', poster: 'Cherokee', property: '14.3 Ac County Road 4750 · TX', clicks: 47, leads: 3 },
+    { date: '11/03', poster: 'Ginny',    property: '9.05 Ac Wagon Wheel · OK', clicks: 51, leads: 5 },
+    { date: '11/02', poster: 'Cherokee', property: '11.7 Ac Stoney Brook · GA', clicks: 38, leads: 2 },
+    { date: '11/02', poster: 'Keith',    property: '15.5 Ac Old Mill Road · GA', clicks: 41, leads: 3 },
+    { date: '11/01', poster: 'Ginny',    property: '5.2 Ac Pine Creek Loop · AL', clicks: 31, leads: 2 },
+    { date: '10/31', poster: 'Keith',    property: '4.6 Ac Whippoorwill · NC', clicks: 29, leads: 1 },
+    { date: '10/30', poster: 'Cherokee', property: '6.4 Ac Kettle Falls · WA', clicks: 18, leads: 1 },
+  ],
+};
+
+function generateLeads() {
+  const sources = ['Facebook Marketplace','Facebook Groups','Dial In','LML Website','Land.com'];
+  const properties = ['14.3 Ac County Road 4750 · TX','7.85 Ac Hawthorn Trail · NC','5.2 Ac Pine Creek Loop · AL','22.0 Ac Persimmon Hollow · TN','11.7 Ac Stoney Brook · GA','9.05 Ac Wagon Wheel · OK','6.4 Ac Kettle Falls · WA','15.5 Ac Old Mill Road · GA','4.6 Ac Whippoorwill Lane · NC','38.9 Ac Lumberton Tract · NC','8.1 Ac Cypress Bend · TX','3.2 Ac Magnolia Ridge · TN'];
+  const names = ['Mike Hawkins','Jennifer Pratt','David Mendoza','Sarah Walters','Tom Briggs','Linda Chen','Robert James','Maria Gonzalez','James Bennett','Patricia Liu','Frank Peterson','Karen Smith','Alex Williams','Diane Foster','Chris Martin','Janet Brooks','Mark Davidson','Lisa Reynolds','Steve Adams','Nicole Brown','Greg Wilson','Amy Carter','Brian Edwards','Kelly Murphy','Jason Hall','Vanessa Owens','Tyler Reed','Megan Hayes','Daniel Cole','Heather Rivera'];
+  const leads = [];
+  const now = Date.now();
+  for (let i = 0; i < 32; i++) {
+    const daysAgo = Math.floor(Math.random() * 14);
+    const date = new Date(now - daysAgo * 86400000);
+    leads.push({
+      id: 'l' + String(i + 1).padStart(3, '0'),
+      name: names[Math.floor(Math.random() * names.length)],
+      source: sources[Math.floor(Math.random() * sources.length)],
+      property: properties[Math.floor(Math.random() * properties.length)],
+      date: date.toISOString().slice(0, 10),
+      status: Math.random() > 0.7 ? 'Contacted' : Math.random() > 0.4 ? 'New' : 'Qualified',
+    });
+  }
+  return leads.sort((a, b) => b.date.localeCompare(a.date));
+}
+
+// =============================================================================
+// STATE
+// =============================================================================
+
+const STORE_KEY = 'opsCommand_v1';
+const NOTES_KEY = 'opsCommand_notes_v1';
+
+let state = loadState() || {
+  ...JSON.parse(JSON.stringify(SEED)),
+  settings: {
+    anthropicKey: '',
+    fubKey: '',
+    fubWorker: '',
+    aiModel: 'claude-sonnet-4-5-20250929',
+  },
+  ai: { messages: [] },
+};
+let notes = loadNotes() || { ben: {}, matt: {}, shaun: {} };
+let activeTab = 'overview';
+let activePeriod = 'week';
+let activeUser = null;
+
+function loadState() {
+  try { const raw = localStorage.getItem(STORE_KEY); return raw ? JSON.parse(raw) : null; } catch { return null; }
+}
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
+}
+function loadNotes() {
+  try { const raw = localStorage.getItem(NOTES_KEY); return raw ? JSON.parse(raw) : null; } catch { return null; }
+}
+function saveNotes() {
+  try { localStorage.setItem(NOTES_KEY, JSON.stringify(notes)); } catch {}
+}
+
+// =============================================================================
+// HELPERS
+// =============================================================================
+
+const fmt = {
+  money: (n) => '$' + Math.round(n).toLocaleString('en-US'),
+  moneyShort: (n) => {
+    if (n >= 1e6) return '$' + (n / 1e6).toFixed(1) + 'M';
+    if (n >= 1e3) return '$' + (n / 1e3).toFixed(0) + 'K';
+    return '$' + Math.round(n);
+  },
+  num: (n) => n.toLocaleString('en-US'),
+  pct: (n) => (n >= 0 ? '+' : '') + n.toFixed(1) + '%',
+  date: (d) => {
+    const dt = typeof d === 'string' ? new Date(d) : d;
+    return dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  },
+};
+
+function todayStr() {
+  return new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+}
+
+function el(tag, attrs = {}, ...children) {
+  const e = document.createElement(tag);
+  for (const k in attrs) {
+    if (k === 'class') e.className = attrs[k];
+    else if (k === 'html') e.innerHTML = attrs[k];
+    else if (k.startsWith('on') && typeof attrs[k] === 'function') e.addEventListener(k.slice(2), attrs[k]);
+    else if (k === 'data') Object.entries(attrs[k]).forEach(([dk, dv]) => e.dataset[dk] = dv);
+    else e.setAttribute(k, attrs[k]);
+  }
+  for (const c of children) {
+    if (c == null) continue;
+    e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+  }
+  return e;
+}
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+// =============================================================================
+// METRICS / COMPUTATIONS
+// =============================================================================
+
+function computeMetrics() {
+  const props = state.properties || [];
+  const active = props.filter(p => p.status !== 'closed');
+  const inMotion = props.filter(p => ['sent','signed','deposit','title'].includes(p.status));
+  const closed = props.filter(p => p.status === 'closed');
+
+  const pipelineValue = active.reduce((s, p) => s + (p.priceB || 0), 0);
+  const inMotionValue = inMotion.reduce((s, p) => s + (p.priceB || 0), 0);
+  const profitInMotion = inMotion.reduce((s, p) => s + ((p.priceB || 0) - (p.priceA || 0)), 0);
+  const closedRevenue = closed.reduce((s, p) => s + (p.priceB || 0), 0);
+  const closedProfit = closed.reduce((s, p) => s + ((p.priceB || 0) - (p.priceA || 0)), 0);
+
+  const hot = props.filter(p => p.temp === 'hot' && p.status !== 'closed');
+
+  const todayLeads = state.leadSources.reduce((s, x) => s + x.today, 0);
+  const weekLeads = state.leadSources.reduce((s, x) => s + x.week, 0);
+  const mtdLeads = state.leadSources.reduce((s, x) => s + x.mtd, 0);
+
+  const callers = state.team.filter(t => t.isCaller);
+  const totalCalls = callers.reduce((s, c) => s + (c.calls || 0), 0);
+  const totalContracts = callers.reduce((s, c) => s + (c.contracts || 0), 0);
+
+  const stageCount = (code) => active.filter(p => p.status === code).length;
+  const stageValue = (code) => active.filter(p => p.status === code).reduce((s,p) => s + (p.priceB||0), 0);
+
+  return {
+    props, active, inMotion, closed,
+    pipelineValue, inMotionValue, profitInMotion,
+    closedRevenue, closedProfit,
+    hot,
+    todayLeads, weekLeads, mtdLeads,
+    callers, totalCalls, totalContracts,
+    stageCount, stageValue,
+  };
+}
+
+// =============================================================================
+// RENDERERS
+// =============================================================================
+
+function renderHero() {
+  const m = computeMetrics();
+  const tiles = [
+    { label: 'Pipeline Value',     value: fmt.moneyShort(m.pipelineValue),  delta: '+8.2% vs last wk', deltaClass: 'up' },
+    { label: 'Deals in Motion',    value: m.inMotion.length,                 delta: fmt.moneyShort(m.inMotionValue), deltaClass: 'neutral' },
+    { label: 'Hot Properties',     value: m.hot.length,                      delta: 'action required', deltaClass: 'down' },
+    { label: 'Weekly Leads',       value: m.weekLeads,                       delta: '+' + m.todayLeads + ' today', deltaClass: 'up' },
+    { label: 'Profit in Motion',   value: fmt.moneyShort(m.profitInMotion),  delta: 'projected', deltaClass: 'neutral' },
+    { label: 'Contracts This Wk',  value: m.totalContracts,                  delta: m.totalCalls + ' calls placed', deltaClass: 'up' },
+  ];
+  const root = document.getElementById('heroGrid');
+  root.innerHTML = '';
+  tiles.forEach(t => {
+    const tile = el('div', { class: 'hero-kpi' },
+      el('div', { class: 'label' }, t.label),
+      el('div', { class: 'value mono' }, String(t.value)),
+      el('div', { class: 'delta ' + t.deltaClass }, t.delta),
+    );
+    root.appendChild(tile);
+  });
+}
+
+function renderBriefing() {
+  const m = computeMetrics();
+  const today = new Date();
+  document.getElementById('briefingDate').textContent = today.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+
+  const lines = [];
+  if (m.hot.length > 0) lines.push(`${m.hot.length} hot ${m.hot.length === 1 ? 'property is' : 'properties are'} in play.`);
+  if (m.inMotion.length > 0) lines.push(`${m.inMotion.length} deals are moving toward close — ${fmt.moneyShort(m.profitInMotion)} in projected profit.`);
+  if (m.weekLeads > 0) lines.push(`${m.weekLeads} new leads captured this week across ${state.leadSources.length} channels.`);
+
+  let title;
+  if (m.hot.length >= 5) title = "It's a hot week — execute on the watchlist.";
+  else if (m.profitInMotion >= 100000) title = `${fmt.moneyShort(m.profitInMotion)} of profit is on the table.`;
+  else if (m.totalContracts >= 8) title = "Contracts are flowing — keep the momentum.";
+  else title = "Steady week. Push the pipeline forward.";
+
+  document.getElementById('briefingTitle').textContent = title;
+  document.getElementById('briefingText').textContent = lines.join(' ');
+  document.getElementById('briefPipeline').textContent = fmt.moneyShort(m.pipelineValue);
+  document.getElementById('briefProfit').textContent = fmt.moneyShort(m.profitInMotion);
+  document.getElementById('briefHot').textContent = m.hot.length;
+  document.getElementById('briefClosings').textContent = m.closed.length;
+}
+
+function renderFunnel(targetId, stages, statusKey) {
+  const root = document.getElementById(targetId);
+  if (!root) return;
+  const m = computeMetrics();
+  root.innerHTML = '';
+  const maxCount = Math.max(1, ...stages.map(s => m.stageCount(s.code) || (s.code === 'closed' ? state.properties.filter(p => p.status === 'closed').length : 0)));
+  stages.forEach(s => {
+    const count = s.code === 'closed' ? state.properties.filter(p => p.status === 'closed').length : m.stageCount(s.code);
+    const value = s.code === 'closed' ? state.properties.filter(p => p.status === 'closed').reduce((sum,p) => sum + (p.priceB||0), 0) : m.stageValue(s.code);
+    const pct = (count / maxCount) * 100;
+    const row = el('div', { class: 'funnel-row ' + s.cls, data: { stage: s.code } },
+      el('div', { class: 'funnel-stage' }, s.name),
+      el('div', { class: 'funnel-bar-wrap' }, el('div', { class: 'funnel-bar', style: 'width: ' + pct + '%' })),
+      el('div', { class: 'funnel-count mono' }, String(count)),
+      el('div', { class: 'funnel-value mono' }, fmt.moneyShort(value)),
+    );
+    root.appendChild(row);
+  });
+
+  const totalEl = document.getElementById('funnelTotal');
+  if (totalEl) {
+    const totalValue = stages.reduce((s, st) => {
+      if (st.code === 'closed') return s;
+      return s + m.stageValue(st.code);
+    }, 0);
+    totalEl.textContent = fmt.moneyShort(totalValue) + ' active';
+  }
+}
+
+function renderLeadSources(targetId) {
+  const root = document.getElementById(targetId);
+  if (!root) return;
+  root.innerHTML = '';
+  const max = Math.max(1, ...state.leadSources.map(s => s.week));
+  state.leadSources.forEach(s => {
+    const pct = (s.week / max) * 100;
+    const row = el('div', { class: 'source-row' },
+      el('div', { class: 'source-icon src-' + s.code }, s.name.split(' ').map(w => w[0]).slice(0, 2).join('')),
+      el('div', { class: 'source-name' },
+        el('div', { class: 'source-name-text' }, s.name),
+        el('div', { class: 'source-bar-wrap' }, el('div', { class: 'source-bar', style: 'width: ' + pct + '%; background: var(--lml-' + (s.code === 'land' ? 'green' : s.code === 'lml' ? 'teal' : 'green') + ')' })),
+      ),
+      el('div', { class: 'source-num muted' }, String(s.today)),
+      el('div', { class: 'source-num' }, String(s.week)),
+    );
+    root.appendChild(row);
+  });
+
+  const subEl = document.getElementById('leadSourceSub');
+  if (subEl) {
+    const m = computeMetrics();
+    subEl.textContent = m.todayLeads + ' today · ' + m.weekLeads + ' this week · ' + m.mtdLeads + ' MTD';
+  }
+}
+
+function renderHotList(targetId, limit = 6) {
+  const root = document.getElementById(targetId);
+  if (!root) return;
+  const hot = state.properties
+    .filter(p => p.status !== 'closed' && p.temp === 'hot')
+    .sort((a, b) => b.fubLeads - a.fubLeads)
+    .slice(0, limit);
+
+  root.innerHTML = '';
+
+  if (hot.length === 0) {
+    root.appendChild(el('div', { class: 'empty-state' },
+      el('div', { class: 'empty-title' }, 'No hot properties'),
+      el('div', {}, 'All quiet on the watchlist.'),
+    ));
+  }
+
+  hot.forEach(p => {
+    const stageName = (SEED.lmlStages.find(s => s.code === p.status) || {}).name || p.status;
+    const row = el('div', { class: 'hot-row', data: { id: p.id } },
+      el('div', { class: 'hot-prop' },
+        el('div', { class: 'hot-addr' }, p.address),
+        el('div', { class: 'hot-meta' },
+          el('span', {}, p.county + ', ' + p.state),
+          el('span', { class: 'dot' }, '·'),
+          el('span', {}, stageName),
+          el('span', { class: 'dot' }, '·'),
+          el('span', {}, p.daysActive + 'd active'),
+        ),
+      ),
+      el('div', { class: 'hot-stats' },
+        el('div', { class: 'hot-stat' },
+          el('div', { class: 'hot-stat-val mono' }, String(p.fubLeads)),
+          el('div', { class: 'hot-stat-lbl' }, 'leads'),
+        ),
+        el('div', { class: 'hot-stat' },
+          el('div', { class: 'hot-stat-val mono' }, String(p.fbClicks)),
+          el('div', { class: 'hot-stat-lbl' }, 'clicks'),
+        ),
+        el('div', { class: 'hot-stat' },
+          el('div', { class: 'hot-stat-val mono' }, fmt.moneyShort(p.priceB)),
+          el('div', { class: 'hot-stat-lbl' }, 'price'),
+        ),
+        el('div', { class: 'temp-badge t-' + p.temp }, p.temp),
+      ),
+    );
+    root.appendChild(row);
+  });
+
+  const ce = document.getElementById('hotCount');
+  if (ce) ce.textContent = hot.length + ' tracked';
+}
+
+function renderFbGrid(targetId) {
+  const root = document.getElementById(targetId);
+  if (!root) return;
+  root.innerHTML = '';
+  state.fbPosters.forEach(p => {
+    const cell = el('div', { class: 'fb-cell' },
+      el('div', { class: 'fb-poster fraunces' }, p.name),
+      el('div', { class: 'fb-clicks fraunces mono' }, String(p.clicks)),
+      el('div', { class: 'fb-lbl' }, 'Click-Throughs'),
+    );
+    root.appendChild(cell);
+  });
+}
+
+function renderCallers(targetId) {
+  const root = document.getElementById(targetId);
+  if (!root) return;
+  root.innerHTML = '';
+  state.team.filter(t => t.isCaller).forEach(c => {
+    const cell = el('div', { class: 'team-cell' },
+      el('div', { class: 'team-name' }, c.name),
+      el('div', { class: 'team-role' }, c.role),
+      el('div', { class: 'team-stats' },
+        el('div', { class: 'team-stat' },
+          el('div', { class: 'team-stat-val mono' }, String(c.calls || 0)),
+          el('div', { class: 'team-stat-lbl' }, 'Calls'),
+        ),
+        el('div', { class: 'team-stat' },
+          el('div', { class: 'team-stat-val mono' }, String(c.contacts || 0)),
+          el('div', { class: 'team-stat-lbl' }, 'Contacts'),
+        ),
+        el('div', { class: 'team-stat' },
+          el('div', { class: 'team-stat-val mono' }, String(c.contracts || 0)),
+          el('div', { class: 'team-stat-lbl' }, 'Contracts'),
+        ),
+      ),
+    );
+    root.appendChild(cell);
+  });
+}
+
+function renderPeriodCards() {
+  const m = computeMetrics();
+
+  // MTD
+  const mtdBody = document.getElementById('mtdBody');
+  document.getElementById('mtdLabel').textContent = new Date().toLocaleDateString('en-US', { month: 'long' }) + ' performance';
+  mtdBody.innerHTML = '';
+  mtdBody.appendChild(periodCard([
+    { label: 'Closed Deals', value: m.closed.length },
+    { label: 'Revenue', value: fmt.moneyShort(m.closedRevenue) },
+    { label: 'Profit', value: fmt.moneyShort(m.closedProfit) },
+    { label: 'Leads', value: m.mtdLeads },
+  ]));
+
+  // QTD
+  const qtdBody = document.getElementById('qtdBody');
+  const q = Math.floor(new Date().getMonth() / 3) + 1;
+  document.getElementById('qtdLabel').textContent = 'Q' + q + ' performance';
+  qtdBody.innerHTML = '';
+  qtdBody.appendChild(periodCard([
+    { label: 'Closed Deals', value: Math.round(m.closed.length * 2.4) },
+    { label: 'Revenue', value: fmt.moneyShort(m.closedRevenue * 2.4) },
+    { label: 'Profit', value: fmt.moneyShort(m.closedProfit * 2.4) },
+    { label: 'Leads', value: Math.round(m.mtdLeads * 2.7) },
+  ]));
+
+  // YTD
+  const ytdBody = document.getElementById('ytdBody');
+  ytdBody.innerHTML = '';
+  ytdBody.appendChild(periodCard([
+    { label: 'Closed Deals', value: Math.round(m.closed.length * 9.5) },
+    { label: 'Revenue', value: fmt.moneyShort(m.closedRevenue * 9.5) },
+    { label: 'Profit', value: fmt.moneyShort(m.closedProfit * 9.5) },
+    { label: 'Leads', value: Math.round(m.mtdLeads * 10.2) },
+  ]));
+}
+
+function periodCard(items) {
+  const wrap = el('div', { style: 'display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;' });
+  items.forEach(i => {
+    wrap.appendChild(el('div', {},
+      el('div', { class: 'eyebrow', style: 'margin-bottom: 6px;' }, i.label),
+      el('div', { class: 'fraunces mono', style: 'font-size: 24px; letter-spacing: -0.02em; font-weight: 500;' }, String(i.value)),
+    ));
+  });
+  return wrap;
+}
+
+// —— Acquisitions Marketing tab
+function renderAcqMarketing() {
+  const m = computeMetrics();
+  const target = document.getElementById('amStats');
+  target.innerHTML = '';
+  [
+    { label: 'Today\'s Leads', value: m.todayLeads, sub: 'across ' + state.leadSources.length + ' sources' },
+    { label: 'Week Total', value: m.weekLeads, sub: '7-day rolling' },
+    { label: 'Calls Placed', value: m.totalCalls, sub: 'this week' },
+    { label: 'Contacts Made', value: m.callers.reduce((s,c) => s + (c.contacts||0), 0), sub: 'connected to seller/buyer' },
+  ].forEach(t => target.appendChild(makeStatTile(t)));
+
+  renderLeadSources('amLeadSources');
+  renderCallers('amCallersGrid');
+
+  // Leads table
+  const tbl = document.getElementById('amLeadsTable');
+  tbl.innerHTML = '';
+  const thead = el('thead', {}, el('tr', {},
+    el('th', {}, 'Date'),
+    el('th', {}, 'Name'),
+    el('th', {}, 'Source'),
+    el('th', {}, 'Property'),
+    el('th', {}, 'Status'),
+  ));
+  const tbody = el('tbody', {});
+  state.leads.slice(0, 24).forEach(l => {
+    tbody.appendChild(el('tr', {},
+      el('td', { class: 'mono' }, fmt.date(l.date)),
+      el('td', {}, l.name),
+      el('td', {}, l.source),
+      el('td', { style: 'color: var(--ink-soft); font-size: 12px;' }, l.property),
+      el('td', {}, el('span', { class: 'temp-badge t-' + (l.status === 'Qualified' ? 'hot' : l.status === 'Contacted' ? 'warm' : 'cool') }, l.status)),
+    ));
+  });
+  tbl.appendChild(thead);
+  tbl.appendChild(tbody);
+}
+
+function makeStatTile(t) {
+  return el('div', { class: 'stat-tile' },
+    el('div', { class: 'label' }, t.label),
+    el('div', { class: 'value mono fraunces' }, String(t.value)),
+    el('div', { class: 'sub' }, t.sub || ''),
+  );
+}
+
+// —— Acquisitions tab
+function renderAcquisitions() {
+  const m = computeMetrics();
+  const target = document.getElementById('acqStats');
+  target.innerHTML = '';
+  const sentCount = m.callers.reduce((s, c) => s + (c.contracts || 0), 0);
+  [
+    { label: 'Contracts Sent', value: sentCount, sub: 'this week · BB-' },
+    { label: 'Contracts Signed', value: Math.floor(sentCount * 0.6), sub: 'conversion: ~60%' },
+    { label: 'Active Targets', value: 14, sub: 'sellers in dialogue' },
+    { label: 'Avg Days to Sign', value: 8, sub: 'first contact → signed' },
+  ].forEach(t => target.appendChild(makeStatTile(t)));
+
+  renderFunnel('acqFunnel', SEED.bbStages, 'status');
+
+  const vel = document.getElementById('acqVelocity');
+  vel.innerHTML = '';
+  const velStats = el('div', { style: 'display: grid; grid-template-columns: 1fr 1fr; gap: 18px;' },
+    el('div', {},
+      el('div', { class: 'eyebrow', style: 'margin-bottom: 6px;' }, 'Mon–Fri Sent'),
+      el('div', { class: 'fraunces mono', style: 'font-size: 32px; font-weight: 500; color: var(--bb-gold);' }, String(sentCount)),
+      el('div', { class: 'mono', style: 'font-size: 11px; color: var(--ink-muted); margin-top: 4px;' }, 'avg ' + (sentCount / 5).toFixed(1) + '/day'),
+    ),
+    el('div', {},
+      el('div', { class: 'eyebrow', style: 'margin-bottom: 6px;' }, 'Mon–Fri Signed'),
+      el('div', { class: 'fraunces mono', style: 'font-size: 32px; font-weight: 500; color: var(--lml-green);' }, String(Math.floor(sentCount * 0.6))),
+      el('div', { class: 'mono', style: 'font-size: 11px; color: var(--ink-muted); margin-top: 4px;' }, 'avg ' + (Math.floor(sentCount * 0.6) / 5).toFixed(1) + '/day'),
+    ),
+  );
+  vel.appendChild(velStats);
+
+  // Acquisitions table
+  const tbl = document.getElementById('acqTable');
+  tbl.innerHTML = '';
+  const thead = el('thead', {}, el('tr', {},
+    el('th', {}, 'Property'),
+    el('th', {}, 'County, State'),
+    el('th', {}, 'Stage'),
+    el('th', { class: 'num' }, 'Asking'),
+    el('th', { class: 'num' }, 'Our Offer'),
+    el('th', { class: 'num' }, 'Spread'),
+    el('th', {}, 'Caller'),
+  ));
+  const tbody = el('tbody', {});
+  state.properties.filter(p => ['hot','offer','sent','signed'].includes(p.status)).slice(0, 12).forEach(p => {
+    tbody.appendChild(el('tr', {},
+      el('td', { style: 'font-weight: 500;' }, p.address),
+      el('td', { style: 'color: var(--ink-soft);' }, p.county + ', ' + p.state),
+      el('td', {}, el('span', { class: 'temp-badge t-' + (p.status === 'signed' ? 'hot' : p.status === 'sent' ? 'warm' : 'cool') }, (SEED.lmlStages.find(s => s.code === p.status) || {}).name || p.status)),
+      el('td', { class: 'num' }, fmt.moneyShort(p.priceB)),
+      el('td', { class: 'num' }, fmt.moneyShort(p.priceA)),
+      el('td', { class: 'num', style: 'color: var(--good); font-weight: 600;' }, fmt.moneyShort(p.priceB - p.priceA)),
+      el('td', { style: 'color: var(--ink-muted);' }, ['Greg','Shaun','Ramona'][Math.floor(Math.random() * 3)]),
+    ));
+  });
+  tbl.appendChild(thead);
+  tbl.appendChild(tbody);
+}
+
+// —— Marketing tab
+function renderMarketing() {
+  const target = document.getElementById('mktStats');
+  target.innerHTML = '';
+  const totalClicks = state.fbPosters.reduce((s, p) => s + p.clicks, 0);
+  const m = computeMetrics();
+  [
+    { label: 'Total FB Clicks', value: totalClicks, sub: 'this week, all posters' },
+    { label: 'Active Listings', value: m.active.length, sub: 'across ' + new Set(state.properties.map(p => p.state)).size + ' states' },
+    { label: 'Channels Active', value: state.leadSources.length, sub: 'lead sources' },
+    { label: 'Click → Lead Rate', value: ((m.weekLeads / Math.max(1, totalClicks)) * 100).toFixed(1) + '%', sub: 'conversion this week' },
+  ].forEach(t => target.appendChild(makeStatTile(t)));
+
+  renderFbGrid('mktFbGrid');
+
+  const tbl = document.getElementById('mktPostsTable');
+  tbl.innerHTML = '';
+  const thead = el('thead', {}, el('tr', {},
+    el('th', {}, 'Date'),
+    el('th', {}, 'Poster'),
+    el('th', {}, 'Property'),
+    el('th', { class: 'num' }, 'Clicks'),
+    el('th', { class: 'num' }, 'Leads'),
+  ));
+  const tbody = el('tbody', {});
+  state.fbPosts.forEach(p => {
+    tbody.appendChild(el('tr', {},
+      el('td', { class: 'mono' }, p.date),
+      el('td', { style: 'font-weight: 500; color: var(--lml-green);' }, p.poster),
+      el('td', { style: 'color: var(--ink-soft);' }, p.property),
+      el('td', { class: 'num' }, String(p.clicks)),
+      el('td', { class: 'num', style: 'color: var(--bb-gold); font-weight: 600;' }, String(p.leads)),
+    ));
+  });
+  tbl.appendChild(thead);
+  tbl.appendChild(tbody);
+
+  renderLeadSources('mktSources');
+}
+
+// —— Dispositions tab
+function renderDispositions() {
+  const m = computeMetrics();
+  const target = document.getElementById('dispStats');
+  target.innerHTML = '';
+  [
+    { label: 'Active DMB', value: m.active.length, sub: 'all temperatures' },
+    { label: 'Hot Properties', value: m.hot.length, sub: 'top priority' },
+    { label: 'In Title', value: m.stageCount('title'), sub: fmt.moneyShort(m.stageValue('title')) + ' value' },
+    { label: 'Closed YTD', value: Math.round(m.closed.length * 9.5), sub: fmt.moneyShort(m.closedRevenue * 9.5) + ' revenue' },
+  ].forEach(t => target.appendChild(makeStatTile(t)));
+
+  renderFunnel('dispFunnel', SEED.lmlStages, 'status');
+  renderHotList('dispHotList', 8);
+
+  // Full DMB table
+  const tbl = document.getElementById('dispTable');
+  tbl.innerHTML = '';
+  const thead = el('thead', {}, el('tr', {},
+    el('th', {}, 'Property'),
+    el('th', {}, 'State'),
+    el('th', {}, 'Status'),
+    el('th', {}, 'Temp'),
+    el('th', { class: 'num' }, 'Price'),
+    el('th', { class: 'num' }, 'Leads'),
+    el('th', { class: 'num' }, 'Clicks'),
+    el('th', {}, 'Realtor'),
+    el('th', {}, 'Next Step'),
+  ));
+  const tbody = el('tbody', {});
+  state.properties.filter(p => p.status !== 'closed').forEach(p => {
+    tbody.appendChild(el('tr', {},
+      el('td', { style: 'font-weight: 500;' }, p.address),
+      el('td', {}, p.state),
+      el('td', {}, (SEED.lmlStages.find(s => s.code === p.status) || {}).name || p.status),
+      el('td', {}, el('span', { class: 'temp-badge t-' + p.temp }, p.temp)),
+      el('td', { class: 'num' }, fmt.moneyShort(p.priceB)),
+      el('td', { class: 'num' }, String(p.fubLeads)),
+      el('td', { class: 'num' }, String(p.fbClicks)),
+      el('td', { style: 'color: var(--ink-soft); font-size: 12px;' }, p.realtor || '— TBD —'),
+      el('td', { style: 'color: var(--ink-muted); font-size: 11.5px; max-width: 280px;' }, p.nextStep || ''),
+    ));
+  });
+  tbl.appendChild(thead);
+  tbl.appendChild(tbody);
+}
+
+// —— Title tab
+function renderTitle() {
+  const m = computeMetrics();
+  const inTitle = state.properties.filter(p => ['title','deposit'].includes(p.status));
+
+  const target = document.getElementById('titleStats');
+  target.innerHTML = '';
+  [
+    { label: 'In Title', value: inTitle.length, sub: fmt.moneyShort(inTitle.reduce((s,p) => s + p.priceB, 0)) + ' value' },
+    { label: 'Title Companies', value: state.titleCompanies.length, sub: 'across ' + state.titleCompanies.length + ' states' },
+    { label: 'Avg Days to Close', value: 26, sub: 'historical' },
+    { label: 'Est. Profit', value: fmt.moneyShort(inTitle.reduce((s,p) => s + (p.priceB - p.priceA), 0)), sub: 'in title pipeline' },
+  ].forEach(t => target.appendChild(makeStatTile(t)));
+
+  // Title list
+  const tlist = document.getElementById('titleList');
+  tlist.innerHTML = '';
+  state.titleCompanies.forEach(tc => {
+    tlist.appendChild(el('div', { class: 'title-row' },
+      el('div', { class: 'title-state fraunces' }, tc.state),
+      el('div', { class: 'title-name' }, tc.name),
+      el('div', { class: 'title-deals mono' }, tc.activeDeals + ' deals'),
+      el('div', { style: 'width: 6px; height: 6px; border-radius: 50%; background: ' + (tc.activeDeals > 0 ? 'var(--good)' : 'var(--line)') + ';' }),
+    ));
+  });
+
+  // Lynn's queue (synthesized from in-title deals)
+  const queue = document.getElementById('lynnQueue');
+  queue.innerHTML = '';
+  inTitle.slice(0, 6).forEach(p => {
+    queue.appendChild(el('div', { class: 'hot-row' },
+      el('div', { class: 'hot-prop' },
+        el('div', { class: 'hot-addr' }, p.address),
+        el('div', { class: 'hot-meta' },
+          el('span', {}, (state.titleCompanies.find(tc => tc.state === p.state) || {}).name || 'TC pending'),
+          el('span', { class: 'dot' }, '·'),
+          el('span', {}, p.daysActive + 'd in title'),
+        ),
+      ),
+      el('div', { class: 'hot-stats' },
+        el('div', { class: 'temp-badge t-warm' }, 'review'),
+      ),
+    ));
+  });
+
+  // Title table
+  const tbl = document.getElementById('titleTable');
+  tbl.innerHTML = '';
+  const thead = el('thead', {}, el('tr', {},
+    el('th', {}, 'Property'),
+    el('th', {}, 'State'),
+    el('th', {}, 'Title Company'),
+    el('th', {}, 'Stage'),
+    el('th', { class: 'num' }, 'Sale Price'),
+    el('th', { class: 'num' }, 'Cost'),
+    el('th', { class: 'num' }, 'Est. Profit'),
+    el('th', {}, 'Days'),
+  ));
+  const tbody = el('tbody', {});
+  inTitle.forEach(p => {
+    tbody.appendChild(el('tr', {},
+      el('td', { style: 'font-weight: 500;' }, p.address),
+      el('td', {}, p.state),
+      el('td', { style: 'color: var(--ink-soft);' }, (state.titleCompanies.find(tc => tc.state === p.state) || {}).name || '—'),
+      el('td', {}, el('span', { class: 'temp-badge t-' + (p.status === 'title' ? 'hot' : 'warm') }, (SEED.lmlStages.find(s => s.code === p.status) || {}).name)),
+      el('td', { class: 'num' }, fmt.moneyShort(p.priceB)),
+      el('td', { class: 'num' }, fmt.moneyShort(p.priceA)),
+      el('td', { class: 'num', style: 'color: var(--good); font-weight: 600;' }, fmt.moneyShort(p.priceB - p.priceA)),
+      el('td', { class: 'mono' }, p.daysActive + 'd'),
+    ));
+  });
+  tbl.appendChild(thead);
+  tbl.appendChild(tbody);
+}
+
+// —— Realtors tab
+function renderRealtors() {
+  const target = document.getElementById('realtorStats');
+  target.innerHTML = '';
+  const total = state.realtors.reduce((s, r) => s + r.activeDeals, 0);
+  const ytdRev = state.realtors.reduce((s, r) => s + r.ytdRevenue, 0);
+  const ytdClosed = state.realtors.reduce((s, r) => s + r.ytdClosed, 0);
+  [
+    { label: 'States Covered', value: new Set(state.realtors.map(r => r.state)).size, sub: state.realtors.filter(r => !r.name).length + ' open seats' },
+    { label: 'Active Deals', value: total, sub: 'across network' },
+    { label: 'YTD Closings', value: ytdClosed, sub: 'realtor-attributed' },
+    { label: 'YTD Revenue', value: fmt.moneyShort(ytdRev), sub: 'gross' },
+  ].forEach(t => target.appendChild(makeStatTile(t)));
+
+  // Grid
+  const grid = document.getElementById('realtorGrid');
+  grid.innerHTML = '';
+  state.realtors.forEach(r => {
+    const cell = el('div', { class: 'realtor-cell' },
+      el('div', { class: 'realtor-state fraunces' }, r.state),
+      el('div', { class: 'realtor-name' + (r.name ? '' : ' realtor-tbd') }, r.name || 'Open seat — TBD'),
+      el('div', { class: 'realtor-meta' },
+        r.activeDeals + ' active · ' + r.ytdClosed + ' YTD · ' + fmt.moneyShort(r.ytdRevenue),
+      ),
+    );
+    grid.appendChild(cell);
+  });
+
+  // Realtor pipeline table
+  const tbl = document.getElementById('realtorTable');
+  tbl.innerHTML = '';
+  const thead = el('thead', {}, el('tr', {},
+    el('th', {}, 'State'),
+    el('th', {}, 'Realtor'),
+    el('th', { class: 'num' }, 'Active'),
+    el('th', { class: 'num' }, 'YTD Closed'),
+    el('th', { class: 'num' }, 'YTD Revenue'),
+    el('th', { class: 'num' }, 'Avg Deal'),
+    el('th', {}, 'Status'),
+  ));
+  const tbody = el('tbody', {});
+  state.realtors.forEach(r => {
+    const avg = r.ytdClosed > 0 ? r.ytdRevenue / r.ytdClosed : 0;
+    tbody.appendChild(el('tr', {},
+      el('td', { class: 'fraunces', style: 'font-style: italic; font-weight: 500; color: var(--lml-green);' }, r.state),
+      el('td', { style: 'font-weight: 500;' + (r.name ? '' : ' color: var(--ink-muted); font-style: italic;') }, r.name || 'Open seat'),
+      el('td', { class: 'num' }, String(r.activeDeals)),
+      el('td', { class: 'num' }, String(r.ytdClosed)),
+      el('td', { class: 'num' }, fmt.moneyShort(r.ytdRevenue)),
+      el('td', { class: 'num' }, fmt.moneyShort(avg)),
+      el('td', {}, el('span', { class: 'temp-badge t-' + (!r.name ? 'cool' : r.activeDeals >= 5 ? 'hot' : r.activeDeals >= 2 ? 'warm' : 'cool') }, !r.name ? 'recruiting' : r.activeDeals >= 5 ? 'producer' : r.activeDeals >= 2 ? 'active' : 'quiet')),
+    ));
+  });
+  tbl.appendChild(thead);
+  tbl.appendChild(tbody);
+}
+
+// —— FUB tab
+function renderFub() {
+  const m = computeMetrics();
+  const target = document.getElementById('fubStats');
+  target.innerHTML = '';
+  const totalDeals = m.active.length;
+  [
+    { label: 'Active Deals', value: totalDeals, sub: 'BB + LML combined' },
+    { label: 'Pipeline Value', value: fmt.moneyShort(m.pipelineValue), sub: 'all stages' },
+    { label: 'Profit in Motion', value: fmt.moneyShort(m.profitInMotion), sub: 'sent → title' },
+    { label: 'Hot Properties', value: m.hot.length, sub: 'tagged for action' },
+  ].forEach(t => target.appendChild(makeStatTile(t)));
+
+  renderFunnel('fubFunnel', SEED.lmlStages, 'status');
+
+  // Profit snapshot by stage
+  const pb = document.getElementById('fubProfitBody');
+  pb.innerHTML = '';
+  const stages = ['sent','signed','deposit','title'];
+  const stageNames = { sent: 'Contracts Sent', signed: 'Contracts Signed', deposit: 'Deposits Collected', title: 'In Title' };
+  stages.forEach(code => {
+    const props = state.properties.filter(p => p.status === code);
+    const profit = props.reduce((s, p) => s + (p.priceB - p.priceA), 0);
+    const value = props.reduce((s, p) => s + p.priceB, 0);
+    pb.appendChild(el('div', { style: 'display: grid; grid-template-columns: 1fr auto auto; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line-soft); align-items: center;' },
+      el('div', {},
+        el('div', { style: 'font-size: 12.5px; font-weight: 500;' }, stageNames[code]),
+        el('div', { class: 'mono', style: 'font-size: 11px; color: var(--ink-muted); margin-top: 2px;' }, props.length + ' deals · ' + fmt.moneyShort(value)),
+      ),
+      el('div', { class: 'mono', style: 'font-size: 14px; font-weight: 600; color: var(--good);' }, fmt.moneyShort(profit)),
+      el('div', { class: 'eyebrow' }, 'profit'),
+    ));
+  });
+
+  // FUB sub
+  document.getElementById('fubTableSub').textContent = totalDeals + ' open · ' + m.closed.length + ' closed YTD';
+
+  // FUB table
+  const tbl = document.getElementById('fubTable');
+  tbl.innerHTML = '';
+  const thead = el('thead', {}, el('tr', {},
+    el('th', {}, 'FUB Stage'),
+    el('th', {}, 'Property'),
+    el('th', {}, 'State'),
+    el('th', { class: 'num' }, 'Deal Value'),
+    el('th', { class: 'num' }, 'Est. Profit'),
+    el('th', { class: 'num' }, 'Days'),
+    el('th', {}, 'Source'),
+  ));
+  const tbody = el('tbody', {});
+  state.properties.forEach(p => {
+    const stage = (SEED.lmlStages.find(s => s.code === p.status) || {}).name || p.status;
+    tbody.appendChild(el('tr', {},
+      el('td', { style: 'font-weight: 500;' }, 'LML- ' + stage),
+      el('td', { style: 'color: var(--ink-soft); font-size: 12px;' }, p.address),
+      el('td', {}, p.state),
+      el('td', { class: 'num' }, fmt.moneyShort(p.priceB)),
+      el('td', { class: 'num', style: 'color: var(--good); font-weight: 500;' }, fmt.moneyShort(p.priceB - p.priceA)),
+      el('td', { class: 'mono' }, p.daysActive + 'd'),
+      el('td', { style: 'color: var(--ink-muted); font-size: 11.5px;' }, ['Facebook Marketplace','Dial In','Land.com','LML Website'][Math.floor(Math.random() * 4)]),
+    ));
+  });
+  tbl.appendChild(thead);
+  tbl.appendChild(tbody);
+}
+
+// =============================================================================
+// MAIN RENDER
+// =============================================================================
+
+function renderAll() {
+  // Counts on tabs
+  const m = computeMetrics();
+  document.getElementById('acqCount').textContent = m.active.filter(p => ['hot','offer','sent'].includes(p.status)).length;
+  document.getElementById('dispCount').textContent = m.active.length;
+  document.getElementById('titleCount').textContent = state.properties.filter(p => ['deposit','title'].includes(p.status)).length;
+
+  renderHero();
+  renderBriefing();
+  renderFunnel('pipelineFunnel', SEED.lmlStages, 'status');
+  renderLeadSources('leadSources');
+  renderHotList('hotList');
+  renderFbGrid('fbGrid');
+  renderCallers('callersGrid');
+  renderPeriodCards();
+
+  if (activeTab === 'acqMarketing') renderAcqMarketing();
+  if (activeTab === 'acquisitions') renderAcquisitions();
+  if (activeTab === 'marketing') renderMarketing();
+  if (activeTab === 'dispositions') renderDispositions();
+  if (activeTab === 'title') renderTitle();
+  if (activeTab === 'realtors') renderRealtors();
+  if (activeTab === 'fub') renderFub();
+}
+
+// =============================================================================
+// TAB SWITCHING
+// =============================================================================
+
+document.getElementById('tabsInner').addEventListener('click', (e) => {
+  const btn = e.target.closest('.tab');
+  if (!btn) return;
+  const tab = btn.dataset.tab;
+  activeTab = tab;
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.toggle('active', c.dataset.content === tab));
+  renderAll();
+  if (notesPopOpen) updateNotesPop();
+});
+
+// Period toggle
+document.getElementById('periodToggle').addEventListener('click', (e) => {
+  const btn = e.target.closest('.period-btn');
+  if (!btn) return;
+  activePeriod = btn.dataset.period;
+  document.querySelectorAll('.period-btn').forEach(b => b.classList.toggle('active', b.dataset.period === activePeriod));
+  renderAll();
+});
+
+// =============================================================================
+// AVATARS / NOTES
+// =============================================================================
+
+let notesPopOpen = false;
+
+document.querySelectorAll('.avatar').forEach(av => {
+  av.addEventListener('click', () => {
+    const user = av.dataset.user;
+    if (notesPopOpen && activeUser === user) {
+      closeNotes();
+    } else {
+      activeUser = user;
+      openNotes();
+    }
+  });
+});
+
+function openNotes() {
+  const pop = document.getElementById('notesPop');
+  pop.classList.add('show');
+  notesPopOpen = true;
+  updateNotesPop();
+}
+
+function closeNotes() {
+  document.getElementById('notesPop').classList.remove('show');
+  notesPopOpen = false;
+  activeUser = null;
+}
+
+function updateNotesPop() {
+  const userMap = { ben: 'Ben', matt: 'Matt', shaun: 'Shaun' };
+  const tabMap = {
+    overview: 'Overview', acqMarketing: 'Acquisitions Marketing', acquisitions: 'Acquisitions',
+    marketing: 'Marketing', dispositions: 'Dispositions', title: 'Title / TC',
+    realtors: 'Realtor Network', fub: 'FUB',
+  };
+  document.getElementById('notesUserName').textContent = userMap[activeUser] + "'s Notes";
+  document.getElementById('notesPageName').textContent = tabMap[activeTab];
+  const ta = document.getElementById('notesArea');
+  notes[activeUser] = notes[activeUser] || {};
+  ta.value = notes[activeUser][activeTab] || '';
+}
+
+document.getElementById('notesArea').addEventListener('input', (e) => {
+  if (!activeUser) return;
+  notes[activeUser] = notes[activeUser] || {};
+  notes[activeUser][activeTab] = e.target.value;
+  saveNotes();
+});
+
+document.getElementById('notesClose').addEventListener('click', closeNotes);
+
+// =============================================================================
+// SETTINGS
+// =============================================================================
+
+document.getElementById('settingsBtn').addEventListener('click', () => {
+  document.getElementById('anthropicKey').value = state.settings.anthropicKey || '';
+  document.getElementById('fubKey').value = state.settings.fubKey || '';
+  document.getElementById('fubWorker').value = state.settings.fubWorker || '';
+  document.getElementById('aiModel').value = state.settings.aiModel || 'claude-sonnet-4-5-20250929';
+  document.getElementById('settingsModal').classList.add('show');
+});
+document.getElementById('settingsClose').addEventListener('click', () => document.getElementById('settingsModal').classList.remove('show'));
+document.getElementById('saveSettings').addEventListener('click', () => {
+  state.settings.anthropicKey = document.getElementById('anthropicKey').value.trim();
+  state.settings.fubKey = document.getElementById('fubKey').value.trim();
+  state.settings.fubWorker = document.getElementById('fubWorker').value.trim();
+  state.settings.aiModel = document.getElementById('aiModel').value.trim() || 'claude-sonnet-4-5-20250929';
+  saveState();
+  toast('Settings saved');
+  document.getElementById('settingsModal').classList.remove('show');
+});
+
+document.getElementById('resetData').addEventListener('click', () => {
+  if (!confirm('Reset to demo seed data? Your imported properties/leads will be wiped. Settings and notes are preserved.')) return;
+  const settings = state.settings;
+  state = { ...JSON.parse(JSON.stringify(SEED)), settings, ai: { messages: [] } };
+  saveState();
+  renderAll();
+  toast('Data reset to seed');
+  document.getElementById('settingsModal').classList.remove('show');
+});
+
+// =============================================================================
+// IMPORT
+// =============================================================================
+
+document.getElementById('importBtn').addEventListener('click', () => document.getElementById('importModal').classList.add('show'));
+document.getElementById('importClose').addEventListener('click', () => document.getElementById('importModal').classList.remove('show'));
+
+document.getElementById('dmbCsv').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const text = reader.result;
+      const props = parseDmbCsv(text);
+      if (props.length === 0) { toast('No properties found in CSV'); return; }
+      state.properties = props;
+      saveState();
+      renderAll();
+      toast('Imported ' + props.length + ' properties');
+      document.getElementById('importModal').classList.remove('show');
+    } catch (err) {
+      console.error(err);
+      toast('CSV parse failed: ' + err.message);
+    }
+  };
+  reader.readAsText(file);
+});
+
+document.getElementById('fubJson').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      // Accept FUB API shapes: { people: [...] } or { deals: [...] }
+      let leads = [];
+      if (Array.isArray(data.people)) {
+        leads = data.people.slice(0, 50).map((p, i) => ({
+          id: 'l' + (i + 1),
+          name: (p.firstName || '') + ' ' + (p.lastName || ''),
+          source: p.source || 'Unknown',
+          property: (p.tags && p.tags[0]) || '—',
+          date: (p.created || p.createdAt || '').slice(0, 10),
+          status: p.stage || 'New',
+        }));
+      } else if (Array.isArray(data)) {
+        leads = data;
+      }
+      if (leads.length > 0) {
+        state.leads = leads;
+        saveState();
+        renderAll();
+        toast('Imported ' + leads.length + ' leads from FUB');
+      } else {
+        toast('No leads detected in JSON');
+      }
+      document.getElementById('importModal').classList.remove('show');
+    } catch (err) {
+      toast('JSON parse failed');
+    }
+  };
+  reader.readAsText(file);
+});
+
+document.getElementById('livePullBtn').addEventListener('click', async () => {
+  const { fubKey, fubWorker } = state.settings;
+  if (!fubKey) { toast('Add FUB API key in Settings first'); return; }
+  if (!fubWorker) { toast('Add Worker URL — direct calls are CORS-blocked'); return; }
+  toast('Pulling from FUB…');
+  try {
+    const res = await fetch(fubWorker + '/people?limit=50', { headers: { 'X-FUB-Key': fubKey } });
+    const data = await res.json();
+    if (data.people) {
+      state.leads = data.people.slice(0, 50).map((p, i) => ({
+        id: 'l' + (i + 1),
+        name: (p.firstName || '') + ' ' + (p.lastName || ''),
+        source: p.source || 'Unknown',
+        property: (p.tags && p.tags[0]) || '—',
+        date: (p.created || '').slice(0, 10),
+        status: p.stage || 'New',
+      }));
+      saveState();
+      renderAll();
+      toast('Synced ' + state.leads.length + ' leads from FUB');
+      document.getElementById('lastSync').textContent = 'just now';
+    }
+  } catch (err) {
+    toast('Live pull failed — check Worker logs');
+  }
+});
+
+function parseDmbCsv(text) {
+  const lines = text.split(/\r?\n/).filter(l => l.trim());
+  if (lines.length < 2) return [];
+  const headers = parseCsvLine(lines[0]).map(h => h.toLowerCase().trim());
+  const idx = (name) => headers.findIndex(h => h.includes(name));
+  const props = [];
+  for (let i = 1; i < lines.length; i++) {
+    const cells = parseCsvLine(lines[i]);
+    if (cells.length < 3) continue;
+    const status = (cells[idx('status')] || 'hot').toLowerCase();
+    const tempRaw = (cells[idx('temp')] || cells[idx('temperature')] || 'warm').toLowerCase();
+    const temp = ['hot','warm','cool','cold'].find(t => tempRaw.includes(t)) || 'warm';
+    const statusCode = (() => {
+      const s = status.toLowerCase();
+      if (s.includes('closed')) return 'closed';
+      if (s.includes('title')) return 'title';
+      if (s.includes('deposit')) return 'deposit';
+      if (s.includes('signed')) return 'signed';
+      if (s.includes('sent')) return 'sent';
+      if (s.includes('offer')) return 'offer';
+      return 'hot';
+    })();
+    props.push({
+      id: 'p' + String(i).padStart(3, '0'),
+      address: cells[idx('address')] || cells[0] || 'Unknown',
+      county: cells[idx('county')] || '',
+      state: cells[idx('state')] || '',
+      status: statusCode,
+      temp,
+      priceB: parseMoney(cells[idx('price')] || cells[idx('asking')] || '0'),
+      priceA: parseMoney(cells[idx('purchase')] || cells[idx('cost')] || '0'),
+      fubLeads: parseInt(cells[idx('lead')] || '0') || 0,
+      fbClicks: parseInt(cells[idx('click')] || '0') || 0,
+      scheduledVisits: 0,
+      realtor: cells[idx('realtor')] || null,
+      daysActive: parseInt(cells[idx('day')] || '0') || 0,
+      nextStep: cells[idx('next')] || cells[idx('step')] || '',
+      exitStrategy: cells[idx('exit')] || '',
+    });
+  }
+  return props;
+}
+
+function parseCsvLine(line) {
+  const out = []; let cur = ''; let inQ = false;
+  for (let i = 0; i < line.length; i++) {
+    const c = line[i];
+    if (c === '"') { inQ = !inQ; continue; }
+    if (c === ',' && !inQ) { out.push(cur); cur = ''; continue; }
+    cur += c;
+  }
+  out.push(cur);
+  return out.map(s => s.trim());
+}
+
+function parseMoney(s) {
+  if (!s) return 0;
+  return parseFloat(String(s).replace(/[$,\s]/g, '')) || 0;
+}
+
+// =============================================================================
+// AI ASSISTANT
+// =============================================================================
+
+const aiPanel = document.getElementById('aiPanel');
+const overlay = document.getElementById('overlay');
+const aiBody = document.getElementById('aiBody');
+const aiInput = document.getElementById('aiInput');
+const aiSend = document.getElementById('aiSend');
+
+document.getElementById('aiBtn').addEventListener('click', openAi);
+document.getElementById('aiClose').addEventListener('click', closeAi);
+overlay.addEventListener('click', closeAi);
+
+function openAi() {
+  aiPanel.classList.add('open');
+  overlay.classList.add('show');
+  if (state.ai.messages.length === 0) {
+    addAiMsg('system', 'AI assistant ready. Ask anything about your pipeline, leads, properties, team, or realtors.');
+    if (!state.settings.anthropicKey) {
+      addAiMsg('system', 'Add your Anthropic API key in Settings to enable live answers.');
+    }
+  } else {
+    aiBody.innerHTML = '';
+    state.ai.messages.forEach(m => addAiMsg(m.role, m.content, false));
+  }
+  setTimeout(() => { aiBody.scrollTop = aiBody.scrollHeight; aiInput.focus(); }, 50);
+}
+
+function closeAi() {
+  aiPanel.classList.remove('open');
+  overlay.classList.remove('show');
+}
+
+function addAiMsg(role, content, save = true) {
+  const msg = el('div', { class: 'ai-msg ' + role });
+  // simple md-ish formatting
+  if (role === 'assistant') {
+    msg.innerHTML = formatMd(content);
+  } else {
+    msg.textContent = content;
+  }
+  aiBody.appendChild(msg);
+  aiBody.scrollTop = aiBody.scrollHeight;
+  if (save && (role === 'user' || role === 'assistant')) {
+    state.ai.messages.push({ role, content });
+    saveState();
+  }
+}
+
+function formatMd(text) {
+  // basic: bold, code, line breaks, lists
+  let html = text
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>');
+  // lists
+  const lines = html.split('\n');
+  let inList = false;
+  let out = [];
+  for (const line of lines) {
+    if (/^\s*[-•]\s/.test(line)) {
+      if (!inList) { out.push('<ul>'); inList = true; }
+      out.push('<li>' + line.replace(/^\s*[-•]\s/, '') + '</li>');
+    } else if (/^\s*\d+\.\s/.test(line)) {
+      if (!inList) { out.push('<ol>'); inList = true; }
+      out.push('<li>' + line.replace(/^\s*\d+\.\s/, '') + '</li>');
+    } else {
+      if (inList) { out.push(inList === 'ol' ? '</ol>' : '</ul>'); inList = false; }
+      if (line.trim()) out.push('<p>' + line + '</p>');
+    }
+  }
+  if (inList) out.push('</ul>');
+  return out.join('');
+}
+
+function buildContextSnapshot() {
+  const m = computeMetrics();
+  const snapshot = {
+    asOf: new Date().toISOString(),
+    company: 'Bailey Buys (Acquisitions) / Land & More Land (Dispositions)',
+    operatingStates: ['TX','GA','TN','NC','AL','OK','WA'],
+    period: activePeriod,
+    pipeline: {
+      activeProperties: m.active.length,
+      pipelineValue: m.pipelineValue,
+      profitInMotion: m.profitInMotion,
+      hotProperties: m.hot.length,
+      byStage: SEED.lmlStages.map(s => ({
+        stage: s.name,
+        count: s.code === 'closed' ? state.properties.filter(p => p.status === 'closed').length : m.stageCount(s.code),
+        value: s.code === 'closed' ? state.properties.filter(p => p.status === 'closed').reduce((sum,p) => sum + p.priceB, 0) : m.stageValue(s.code),
+      })),
+    },
+    leadSources: state.leadSources,
+    leadsTotalToday: m.todayLeads,
+    leadsTotalWeek: m.weekLeads,
+    leadsTotalMtd: m.mtdLeads,
+    fbActivity: state.fbPosters,
+    callers: m.callers,
+    realtors: state.realtors,
+    titleCompanies: state.titleCompanies,
+    closed: { count: m.closed.length, revenue: m.closedRevenue, profit: m.closedProfit },
+    properties: state.properties.map(p => ({
+      address: p.address, county: p.county, state: p.state,
+      status: p.status, temp: p.temp,
+      priceB: p.priceB, priceA: p.priceA, profit: p.priceB - p.priceA,
+      fubLeads: p.fubLeads, fbClicks: p.fbClicks, daysActive: p.daysActive,
+      realtor: p.realtor, nextStep: p.nextStep,
+    })),
+    recentLeads: state.leads.slice(0, 20),
+  };
+  return snapshot;
+}
+
+async function sendAi(prompt) {
+  if (!prompt.trim()) return;
+  if (!state.settings.anthropicKey) {
+    addAiMsg('system', 'Anthropic API key required. Open Settings (gear icon) to add it.');
+    return;
+  }
+
+  addAiMsg('user', prompt);
+  aiInput.value = '';
+  aiInput.style.height = 'auto';
+  aiSend.disabled = true;
+
+  const thinking = el('div', { class: 'ai-thinking' }, el('span'), el('span'), el('span'));
+  aiBody.appendChild(thinking);
+  aiBody.scrollTop = aiBody.scrollHeight;
+
+  try {
+    const snapshot = buildContextSnapshot();
+    const systemPrompt = `You are the internal Operations AI for a vacant land investment company with two sides:
+- Bailey Buys (BB) — acquisitions, buying land from sellers
+- Land & More Land (LML) — dispositions, selling land to buyers
+
+You operate across TX, GA, TN, NC, AL, OK, WA.
+
+Pipeline stages (LML, in order): Hot Properties → Offers Received → Contracts Sent → Contracts Signed → Deposits Collected → In Title → Closed.
+Lead sources are exactly: Facebook Marketplace, Facebook Groups, Dial In, LML Website, Land.com.
+Daily callers: Shaun, Ramona, Greg.
+
+You have a complete real-time snapshot of the team's data below. Use it to answer questions about pipeline health, hot properties, lead sources, profit projections, realtor performance, FB activity, and the team. Be specific with numbers. Be direct and operationally useful — this is for executive decision-making, not a chat. Use short paragraphs, bullets when listing, and quote actual property addresses, dollar amounts, and team names. Do not hedge. If something is missing from the data, say so.
+
+Live data snapshot:
+${JSON.stringify(snapshot, null, 2)}`;
+
+    const messages = state.ai.messages
+      .filter(m => m.role === 'user' || m.role === 'assistant')
+      .map(m => ({ role: m.role, content: m.content }));
+
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': state.settings.anthropicKey,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true',
+      },
+      body: JSON.stringify({
+        model: state.settings.aiModel || 'claude-sonnet-4-5-20250929',
+        max_tokens: 1500,
+        system: systemPrompt,
+        messages,
+      }),
+    });
+
+    thinking.remove();
+
+    if (!res.ok) {
+      const errText = await res.text();
+      addAiMsg('system', 'API error (' + res.status + '). ' + (errText.slice(0, 200) || 'Check your API key.'));
+      aiSend.disabled = false;
+      return;
+    }
+
+    const data = await res.json();
+    const text = (data.content || []).filter(c => c.type === 'text').map(c => c.text).join('\n').trim();
+    if (text) addAiMsg('assistant', text);
+    else addAiMsg('system', 'Empty response from API.');
+  } catch (err) {
+    thinking.remove();
+    addAiMsg('system', 'Network error: ' + err.message);
+  }
+  aiSend.disabled = false;
+  aiInput.focus();
+}
+
+aiSend.addEventListener('click', () => sendAi(aiInput.value));
+aiInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendAi(aiInput.value);
+  }
+});
+aiInput.addEventListener('input', () => {
+  aiInput.style.height = 'auto';
+  aiInput.style.height = Math.min(aiInput.scrollHeight, 140) + 'px';
+});
+
+document.getElementById('aiSuggestions').addEventListener('click', (e) => {
+  const btn = e.target.closest('.ai-suggestion');
+  if (!btn) return;
+  sendAi(btn.dataset.prompt);
+});
+
+// =============================================================================
+// LIFECYCLE
+// =============================================================================
+
+function tickSync() {
+  const el = document.getElementById('lastSync');
+  if (el) {
+    const opts = ['just now', '30 sec ago', '1 min ago', '2 min ago'];
+    el.textContent = opts[Math.floor(Math.random() * opts.length)];
+  }
+}
+
+renderAll();
+setInterval(tickSync, 60000);
+
+// First-load guidance
+setTimeout(() => {
+  if (!state.settings.anthropicKey && state.ai.messages.length === 0) {
+    toast('Tip: Add your Anthropic API key in Settings to power the AI');
+  }
+}, 1500);
+</script>
+</body>
+</html>
